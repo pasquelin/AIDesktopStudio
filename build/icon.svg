@@ -1,21 +1,23 @@
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="chassis" x1="0" y1="0" x2="0.62" y2="1">
-      <stop offset="0" stop-color="#3b4256"/>
-      <stop offset="0.55" stop-color="#22242a"/>
-      <stop offset="1" stop-color="#191a1c"/>
-    </linearGradient>
-  </defs>
-  <!--
-    Apple's macOS grid, not a full-bleed square: the system applies no mask of its own, so an
-    icon drawn edge to edge sits in the Dock as a hard rectangle among rounded neighbours.
-    824 of 1024, centred, corner radius 185.
-  -->
-  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="url(#chassis)"/>
-  <g transform="translate(240.44 240.4) scale(1.0599)">
-    <path fill="#ffffff" opacity="1" d="M 256.211609 219.877777 L 503.321014 365.44278 L 256.211609 511.007751 L 9.102222 365.44278 Z"/>
-    <path fill="#ffffff" opacity="0.78" d="M 256.211609 147.059967 L 503.321014 292.624969 L 256.211609 438.189972 L 9.102222 292.624969 Z"/>
-    <path fill="#ffffff" opacity="0.6" d="M 256.211609 74.312775 L 503.321014 219.877777 L 256.211609 365.44278 L 9.102222 219.877777 Z"/>
-    <path fill="#ffffff" opacity="0.42" d="M 256.211609 1.494995 L 503.321014 147.059967 L 256.211609 292.624969 L 9.102222 147.059967 Z"/>
-  </g>
+  <!-- Apple's macOS grid, not a full-bleed square: the system masks nothing, so an icon drawn
+       edge to edge sits in the Dock as a hard rectangle among rounded neighbours. -->
+  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="#161921"/>
+
+  <circle cx="327" cy="351" r="53" fill="#346ef2"/>
+  <rect x="276" y="431" width="102" height="295" rx="44" fill="#346ef2"/>
+
+  <!-- 18px right of a centred box on purpose: the stem is solid ink and the A is hollow, so the
+       mark's mass falls 37px left of the tile's centre and a box-centred mark reads as leaning. -->
+  <path
+    d="M 414.0 726.0 Q 391.0 726.0 391.0 703.0 L 391.0 635.0 Q 391.0 621.0 397.3 608.5
+       L 504.0 395.0 Q 566.0 271.0 628.0 395.0 L 783.2 705.4 Q 793.5 726.0 770.5 726.0
+       L 714.5 726.0 Q 691.5 726.0 681.2 705.4 L 592.8 528.7 Q 566.0 475.0 539.2 528.7
+       L 450.8 705.4 Q 440.5 726.0 417.5 726.0 Z"
+    fill="#ffffff"
+  />
+  <path
+    d="M 508.0 726.0 Q 488.0 726.0 496.9 708.1 L 541.4 619.2 Q 566.0 570.0 590.6 619.2
+       L 635.1 708.1 Q 644.0 726.0 624.0 726.0 Z"
+    fill="#346ef2"
+  />
 </svg>
