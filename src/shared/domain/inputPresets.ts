@@ -1,4 +1,4 @@
-import type { InputMap } from './inputMap'
+import type { InputMap, KeyboardBinding } from './inputMap'
 
 export type InputPresetId = 'studio' | 'character' | 'vehicle' | 'flight' | 'menu'
 
@@ -9,6 +9,27 @@ export const INPUT_PRESET_IDS: readonly InputPresetId[] = [
   'flight',
   'menu',
 ]
+
+/** The four keys and the four arrows a walker and a machine both answer, as one half-axis each. */
+function keyAxis(negative: readonly string[], positive: readonly string[]): KeyboardBinding[] {
+  return [
+    ...negative.map((code): KeyboardBinding => ({ device: 'keyboard', code, scale: -1 })),
+    ...positive.map((code): KeyboardBinding => ({ device: 'keyboard', code, scale: 1 })),
+  ]
+}
+
+function keyVector(
+  negative: readonly string[],
+  positive: readonly string[],
+  axis: 'x' | 'y',
+): KeyboardBinding[] {
+  return keyAxis(negative, positive).map(binding => ({ ...binding, axis }))
+}
+
+const LEFT = ['KeyA', 'ArrowLeft']
+const RIGHT = ['KeyD', 'ArrowRight']
+const AHEAD = ['KeyW', 'ArrowUp']
+const BACK = ['KeyS', 'ArrowDown']
 
 const PRESETS: Record<InputPresetId, InputMap> = {
   studio: {
@@ -36,10 +57,10 @@ const PRESETS: Record<InputPresetId, InputMap> = {
         id: 'move',
         kind: 'axis2',
         bindings: [
-          { device: 'keyboard', code: 'KeyA', axis: 'x', scale: -1 },
-          { device: 'keyboard', code: 'KeyD', axis: 'x', scale: 1 },
-          { device: 'keyboard', code: 'KeyW', axis: 'y', scale: -1 },
-          { device: 'keyboard', code: 'KeyS', axis: 'y', scale: 1 },
+          ...keyVector(LEFT, RIGHT, 'x'),
+          // Ahead is NEGATIVE on y, which is what a stick pushed forward reads — `paceInto` turns
+          // it back the once.
+          ...keyVector(AHEAD, BACK, 'y'),
           { device: 'gamepad', control: 'leftStick' },
         ],
       },
@@ -50,6 +71,15 @@ const PRESETS: Record<InputPresetId, InputMap> = {
         bindings: [
           { device: 'keyboard', code: 'Space' },
           { device: 'gamepad', control: 'south' },
+        ],
+      },
+      {
+        id: 'run',
+        kind: 'button',
+        bindings: [
+          { device: 'keyboard', code: 'ShiftLeft' },
+          { device: 'keyboard', code: 'ShiftRight' },
+          { device: 'gamepad', control: 'leftStickButton' },
         ],
       },
       {
@@ -66,22 +96,20 @@ const PRESETS: Record<InputPresetId, InputMap> = {
     version: 1,
     id: 'vehicle',
     priority: 10,
-    defaultActive: false,
+    // Active with `character`: no action name is shared, and a driver's body walks nowhere while
+    // it is being carried — see `possession.ts`.
+    defaultActive: true,
     actions: [
       {
         id: 'steer',
         kind: 'axis1',
-        bindings: [
-          { device: 'keyboard', code: 'KeyA', scale: -1 },
-          { device: 'keyboard', code: 'KeyD', scale: 1 },
-          { device: 'gamepad', control: 'leftStickX' },
-        ],
+        bindings: [...keyAxis(LEFT, RIGHT), { device: 'gamepad', control: 'leftStickX' }],
       },
       {
         id: 'accelerate',
         kind: 'axis1',
         bindings: [
-          { device: 'keyboard', code: 'KeyW', scale: 1 },
+          ...AHEAD.map((code): KeyboardBinding => ({ device: 'keyboard', code, scale: 1 })),
           { device: 'gamepad', control: 'rightTrigger' },
         ],
       },
@@ -89,8 +117,16 @@ const PRESETS: Record<InputPresetId, InputMap> = {
         id: 'brake',
         kind: 'axis1',
         bindings: [
-          { device: 'keyboard', code: 'KeyS', scale: 1 },
+          ...BACK.map((code): KeyboardBinding => ({ device: 'keyboard', code, scale: 1 })),
           { device: 'gamepad', control: 'leftTrigger' },
+        ],
+      },
+      {
+        id: 'handBrake',
+        kind: 'button',
+        bindings: [
+          { device: 'keyboard', code: 'Space' },
+          { device: 'gamepad', control: 'south' },
         ],
       },
       {
@@ -107,15 +143,40 @@ const PRESETS: Record<InputPresetId, InputMap> = {
     version: 1,
     id: 'flight',
     priority: 10,
-    defaultActive: false,
+    defaultActive: true,
     actions: [
+      // Pulled back is nose UP, which is what the arrows already said and what a stick pulled
+      // towards the pilot reads as: positive y, no inversion.
       {
         id: 'pitch',
         kind: 'axis1',
-        bindings: [{ device: 'gamepad', control: 'leftStickY', invert: true }],
+        bindings: [...keyAxis(AHEAD, BACK), { device: 'gamepad', control: 'leftStickY' }],
       },
-      { id: 'roll', kind: 'axis1', bindings: [{ device: 'gamepad', control: 'leftStickX' }] },
-      { id: 'throttle', kind: 'axis1', bindings: [{ device: 'gamepad', control: 'rightTrigger' }] },
+      {
+        id: 'roll',
+        kind: 'axis1',
+        bindings: [...keyAxis(LEFT, RIGHT), { device: 'gamepad', control: 'leftStickX' }],
+      },
+      {
+        id: 'yaw',
+        kind: 'axis1',
+        bindings: [
+          ...keyAxis(['KeyQ'], ['KeyE']),
+          { device: 'gamepad', control: 'leftShoulder', scale: -1 },
+          { device: 'gamepad', control: 'rightShoulder', scale: 1 },
+        ],
+      },
+      // A RATE, not a position: the lever is nudged up and down and stays where it was left,
+      // which is what the keyboard already did and what a trigger held forward now does too.
+      {
+        id: 'throttle',
+        kind: 'axis1',
+        bindings: [
+          ...keyAxis(['ControlLeft'], ['ShiftLeft']),
+          { device: 'gamepad', control: 'leftTrigger', scale: -1 },
+          { device: 'gamepad', control: 'rightTrigger', scale: 1 },
+        ],
+      },
     ],
   },
   menu: {
