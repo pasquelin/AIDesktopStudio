@@ -65,7 +65,12 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      # Tout l'historique, et pas le seul dernier commit : `site/build.mjs` date chaque langue
+      # (`<lastmod>` du sitemap, `dateModified` du JSON-LD) par son dernier commit. Sur un clone
+      # superficiel toutes les pages prendraient la date du push.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: pnpm/setup@v2
         with:
@@ -209,12 +214,15 @@ jobs:
       # nginx sert `page.html.gz` à la place de `page.html` quand il le trouve
       # (`gzip_static on`), sans rien recompresser à chaque requête. Fait ici en
       # -9, ce que la compression à la volée ne se permet jamais.
-      # Images et vidéos sont déjà compressées : les gziper les alourdirait.
+      # Images et vidéos sont déjà compressées : les gziper les alourdirait. Le modèle `.glb` ne
+      # l'est PAS — sommets et animations en flottants bruts, 2,96 Mo —, ni l'icône `.ico`, ni le
+      # manifeste et les modules `.mjs` : ils passent ici aussi.
       - name: Précompresser
         run: |
           find _site -type f \
-            \( -name '*.html' -o -name '*.css' -o -name '*.js' \
-               -o -name '*.svg' -o -name '*.json' -o -name '*.xml' -o -name '*.txt' \) \
+            \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.mjs' \
+               -o -name '*.svg' -o -name '*.json' -o -name '*.xml' -o -name '*.txt' \
+               -o -name '*.glb' -o -name '*.ico' -o -name '*.webmanifest' -o -name '*.md' \) \
             -exec gzip -9 -k -f {} +
 
       - name: Clé de déploiement

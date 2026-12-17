@@ -8,10 +8,9 @@
     "ogLocale": "es_ES"
   },
   "head": {
-    "title": "AI Desktop Studio — Imagina. Genera. Crea.",
-    "description": "Aplicación de escritorio multimodal: imagen, vídeo, 3D, audio, texturas y skyboxes en una interfaz de paneles acoplables. Dictado sin conexión y control por servidor MCP.",
-    "ogTitle": "AI Desktop Studio — Imagina. Genera. Crea.",
-    "ogDescription": "Seis talleres de generación en una sola ventana. Electron, React 19, TypeScript. macOS, Windows, Linux."
+    "title": "AI Desktop Studio — generador IA de imágenes, vídeo y 3D",
+    "description": "Aplicación de escritorio para generar y editar con IA imágenes, vídeos, modelos 3D, audio y materiales en un mismo proyecto, en local o con tus claves API.",
+    "ogImageAlt": "El espacio 3D de AI Desktop Studio: un robot con esqueleto en el visor, la biblioteca a la izquierda y el inspector a la derecha."
   },
   "nav": {
     "skip": "Ir al contenido",
@@ -31,7 +30,7 @@
     "workshopsLabel": "Talleres"
   },
   "hero": {
-    "eyebrow": "Imagina. Genera. Crea.",
+    "eyebrow": "Generador IA de imágenes, vídeo y 3D para escritorio",
     "lede": "De la imagen al sonido, del vídeo al 3D. Genera y perfecciona tus creaciones en un mismo proyecto.",
     "browse": "Explorar el estudio",
     "meta": {
@@ -357,14 +356,45 @@
     "unavailable": "No publicado para esta versión",
     "available": "Descargar · {size}"
   },
+  "faq": {
+    "eyebrow": "Preguntas",
+    "title": "Preguntas frecuentes.",
+    "items": {
+      "0": {
+        "q": "¿AI Desktop Studio es gratuito?",
+        "a": "Sí, descargar e instalar la aplicación es gratis. Las generaciones en la nube las factura el servicio que conectes, en tu propia cuenta."
+      },
+      "1": {
+        "q": "¿Funciona en local o necesito claves API?",
+        "a": "Ambas cosas. Los modelos locales se ejecutan en tu ordenador una vez instalados; los servicios en la nube usan tus propias claves API, cifradas por tu sistema y nunca entregadas a la interfaz."
+      },
+      "2": {
+        "q": "¿En qué sistemas funciona?",
+        "a": "macOS en Apple Silicon e Intel, Windows x64 y Linux en AppImage o en paquete .deb para Debian y Ubuntu."
+      },
+      "3": {
+        "q": "¿Puedo usarlo para trabajos comerciales?",
+        "a": "La aplicación instalada puede usarse con fines personales o profesionales, incluidos los comerciales, según sus condiciones de uso; no puede redistribuirse. El código fuente está bajo la licencia PolyForm Noncommercial 1.0.0, que no permite su reutilización comercial."
+      },
+      "4": {
+        "q": "¿Qué formatos de archivo usa?",
+        "a": "Formatos abiertos que leen otros programas: OpenRaster para imágenes, OpenTimelineIO para el montaje, glTF para 3D y MaterialX para materiales. El vídeo se exporta en .mp4 y el audio en .wav."
+      },
+      "5": {
+        "q": "¿En qué idiomas está disponible?",
+        "a": "La aplicación y este sitio están disponibles en quince idiomas; la aplicación sigue el idioma de tu sistema y puedes cambiarlo en sus ajustes."
+      }
+    }
+  },
   "foot": {
     "groups": {
       "0": "AI Desktop Studio",
       "1": "Talleres",
       "2": "Recursos",
-      "3": "Contacto"
+      "3": "Contacto",
+      "4": "Del mismo autor"
     },
-    "about": "Aplicación de escritorio multimodal, desarrollada en solitario. Electron, React, TypeScript.",
+    "about": "Estudio de creación con IA para escritorio, desarrollado en solitario por Alban Pasquelin. Electron, React, TypeScript.",
     "resources": {
       "0": "Descarga",
       "1": "Licencia"
@@ -373,7 +403,10 @@
     "docsLink": "Documentación",
     "changelog": "Cambios",
     "docsFr": "Docs 🇫🇷",
-    "docsEn": "Docs 🇬🇧"
+    "docsEn": "Docs 🇬🇧",
+    "trillion": "Trillion3D, motor 3D WebGPU",
+    "authorHref": "https://www.pasquelin.com/en/",
+    "trillionHref": "https://www.trillion3d.com/es/"
   },
   "status": {
     "project": "proyecto",
@@ -457,5 +490,10 @@
     "navShort": "IA",
     "discoverScenario": "Descubrir Scenario",
     "discoverTripo": "Descubrir Tripo"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta dirección no lleva a ninguna parte. La página de inicio de AI Desktop Studio está a un clic.",
+    "back": "Volver al inicio"
   }
 }

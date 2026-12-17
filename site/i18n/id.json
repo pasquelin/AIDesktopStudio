@@ -8,10 +8,9 @@
     "ogLocale": "id_ID"
   },
   "head": {
-    "title": "AI Desktop Studio — Bayangkan. Hasilkan. Ciptakan.",
-    "description": "Aplikasi desktop multimodal: gambar, video, 3D, audio, tekstur, dan skybox dalam antarmuka panel yang bisa ditambatkan. Dikte luring dan kendali lewat server MCP.",
-    "ogTitle": "AI Desktop Studio — Bayangkan. Hasilkan. Ciptakan.",
-    "ogDescription": "Enam bengkel generasi dalam satu jendela. Electron, React 19, TypeScript. macOS, Windows, Linux."
+    "title": "AI Desktop Studio — generator AI gambar, video, dan 3D",
+    "description": "Aplikasi desktop untuk membuat dan mengedit gambar, video, model 3D, audio, dan material dengan AI dalam satu proyek, secara lokal atau dengan kunci API Anda.",
+    "ogImageAlt": "Ruang 3D AI Desktop Studio: robot berangka di viewport, pustaka di kiri, dan inspektur di kanan."
   },
   "nav": {
     "skip": "Lompat ke konten",
@@ -31,7 +30,7 @@
     "workshopsLabel": "Ruang kerja"
   },
   "hero": {
-    "eyebrow": "Bayangkan. Hasilkan. Ciptakan.",
+    "eyebrow": "Generator AI gambar, video, dan 3D untuk desktop",
     "lede": "Dari gambar ke suara, dari video ke 3D. Buat dan sempurnakan kreasi dalam satu proyek.",
     "browse": "Jelajahi studio",
     "meta": {
@@ -357,14 +356,45 @@
     "unavailable": "Belum diterbitkan untuk versi ini",
     "available": "Unduh · {size}"
   },
+  "faq": {
+    "eyebrow": "Pertanyaan",
+    "title": "Pertanyaan umum.",
+    "items": {
+      "0": {
+        "q": "Apakah AI Desktop Studio gratis?",
+        "a": "Ya, mengunduh dan memasang aplikasi ini gratis. Pembuatan di cloud ditagih oleh layanan yang Anda hubungkan, melalui akun Anda sendiri."
+      },
+      "1": {
+        "q": "Apakah berjalan secara lokal, atau perlu kunci API?",
+        "a": "Keduanya bisa. Model lokal berjalan di komputer Anda setelah dipasang; layanan cloud memakai kunci API Anda sendiri, yang dienkripsi oleh sistem dan tidak pernah diberikan ke antarmuka."
+      },
+      "2": {
+        "q": "Berjalan di sistem apa saja?",
+        "a": "macOS di Apple Silicon dan Intel, Windows x64, serta Linux sebagai AppImage atau paket .deb untuk Debian dan Ubuntu."
+      },
+      "3": {
+        "q": "Bolehkah saya memakainya untuk pekerjaan komersial?",
+        "a": "Aplikasi yang terpasang boleh dipakai untuk keperluan pribadi atau profesional, termasuk komersial, sesuai ketentuan penggunaannya; aplikasi ini tidak boleh didistribusikan ulang. Kode sumbernya berlisensi PolyForm Noncommercial 1.0.0, yang tidak mengizinkan penggunaan ulang secara komersial."
+      },
+      "4": {
+        "q": "Format berkas apa yang digunakan?",
+        "a": "Format terbuka yang juga dibaca perangkat lunak lain: OpenRaster untuk gambar, OpenTimelineIO untuk penyuntingan, glTF untuk 3D, dan MaterialX untuk material. Video diekspor ke .mp4 dan audio ke .wav."
+      },
+      "5": {
+        "q": "Tersedia dalam bahasa apa saja?",
+        "a": "Aplikasi dan situs ini tersedia dalam lima belas bahasa; aplikasi mengikuti bahasa sistem Anda, dan Anda dapat mengubahnya di pengaturannya."
+      }
+    }
+  },
   "foot": {
     "groups": {
       "0": "AI Desktop Studio",
       "1": "Bengkel",
       "2": "Sumber daya",
-      "3": "Kontak"
+      "3": "Kontak",
+      "4": "Dari pembuat yang sama"
     },
-    "about": "Aplikasi desktop multimodal, dikembangkan seorang diri. Electron, React, TypeScript.",
+    "about": "Studio kreasi AI untuk desktop, dikembangkan seorang diri oleh Alban Pasquelin. Electron, React, TypeScript.",
     "resources": {
       "0": "Unduhan",
       "1": "Lisensi"
@@ -373,7 +403,10 @@
     "docsLink": "Dokumentasi",
     "changelog": "Riwayat perubahan",
     "docsFr": "Dokumen 🇫🇷",
-    "docsEn": "Dokumen 🇬🇧"
+    "docsEn": "Dokumen 🇬🇧",
+    "trillion": "Trillion3D, mesin 3D WebGPU",
+    "authorHref": "https://www.pasquelin.com/en/",
+    "trillionHref": "https://www.trillion3d.com/id/"
   },
   "status": {
     "project": "proyek",
@@ -457,5 +490,10 @@
     "navShort": "AI",
     "discoverScenario": "Jelajahi Scenario",
     "discoverTripo": "Jelajahi Tripo"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "text": "Alamat ini tidak mengarah ke mana pun. Beranda AI Desktop Studio hanya sejauh satu klik.",
+    "back": "Kembali ke beranda"
   }
 }

@@ -86,6 +86,20 @@
 .term b { color: var(--accent); font-weight: 500; }
 .term code { font: inherit; }
 
+/* ----------------------------------------------------------------- FAQ */
+/* Six questions en deux colonnes, puis une seule : le filet du haut de chaque réponse reprend
+   celui des listes des ateliers. Rien de replié — une réponse cachée derrière un clic ne se lit
+   pas d'un coup d'œil, et c'est le même texte que déclare le JSON-LD. */
+.faq {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(32px, 4vw, 64px);
+  margin: clamp(40px, 5vw, 64px) 0 0;
+}
+.faq__item { padding: 22px 0 24px; border-top: 1px solid var(--edge); }
+.faq dt { font-family: var(--display); font-weight: 600; font-size: 1.08rem; color: var(--bone); line-height: 1.3; }
+.faq dd { margin: 10px 0 0; color: var(--mist); font-size: .94rem; line-height: 1.65; max-width: 60ch; }
+@media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------------------------------------------------------------- footer */
 
 .footer {

@@ -35,7 +35,7 @@ Generate and edit images, videos, 3D models, audio, textures and skyboxes — in
 | **User guide** — how to use the studio | [docs/en/user-guide.md](docs/en/user-guide.md) | [docs/fr/guide-utilisateur.md](docs/fr/guide-utilisateur.md) |
 | **Architecture** — how it is built | [docs/en/architecture.md](docs/en/architecture.md) | [docs/fr/architecture.md](docs/fr/architecture.md) |
 
-The application itself ships in **French and English**; the language follows your settings.
+The application itself ships in **fifteen languages**, the same as the website; the language follows your settings.
 
 ---
 
@@ -46,14 +46,13 @@ them, and assemble them into 3D scenes or video sequences — without leaving th
 without your API credentials ever reaching the browser context.
 
 The unit of work is a **project**: a folder on your disk. The unit of display is a **workspace**:
-seven of them — Image, Video, 3D, Audio, Textures, Skyboxes and Graph — each rearranging the
-panels around what that kind of work needs. The Graph is the newest: it holds nodes, wires them,
-saves them and runs them, reusing whatever has not changed — its logic and loop nodes are still
-to come.
+seven of them — Image, Video, 3D, Code, Audio, Materials and Skyboxes — each rearranging the
+panels around what that kind of work needs. Code is the newest: behaviour written script by
+script for the scene, and rewritten in place by a model.
 
 | | |
 |---|---|
-| **Seven workspaces** | Image, Video, 3D, Audio, Textures, Skyboxes and Graph, each with its own toolbar and its own panels |
+| **Seven workspaces** | Image, Video, 3D, Code, Audio, Materials and Skyboxes, each with its own toolbar and its own panels |
 | **Real editors, not previews** | a Pixi-backed image canvas, a three.js 3D viewport, a video timeline that decodes for real, and a sound editor working on samples |
 | **No hand-written generation forms** | every model's inputs are discovered from the API and rendered from its schema |
 | **Your keys stay in the main process** | encrypted by the OS keychain, never handed to the renderer |
