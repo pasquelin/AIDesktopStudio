@@ -83,8 +83,8 @@ tout de suite et pose une pastille verte **Utilisé** sur la ligne.
 tout ce que vous fabriquerez atterrira dedans.
 
 **3. Choisissez un espace.**
-En haut de la fenêtre, six onglets : **Image**, **Vidéo**, **3D**, **Audio**, **Matières**,
-**Skyboxes**. Cliquez **Image**.
+En haut de la fenêtre, sept onglets : **Image**, **Vidéo**, **Modélisation**, **Code**, **Audio**,
+**Matières**, **Skyboxes**. Cliquez **Image**.
 
 **4. Choisissez un modèle.**
 À gauche, le panneau **Modèles** montre le catalogue. Cliquez sur une vignette qui vous plaît.
@@ -107,7 +107,8 @@ dans le dossier du
 projet — et sur votre disque, dans le dossier `Images/`. Cliquez dessus : l’**Inspecteur**,
 à droite, montre son modèle, son prompt et sa graine, et sait ouvrir le dossier qui la contient.
 
-C’est tout. Le reste du manuel détaille chacune de ces sept étapes, et les cinq autres espaces.
+C’est tout. Le reste du manuel détaille chacune de ces sept étapes, et cinq des six autres
+espaces ; le Code n’a pas encore son chapitre.
 
 ---
 
