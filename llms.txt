@@ -1,10 +1,38 @@
 # AI Desktop Studio
 
-> **Multimodal desktop creation studio** for generative models (Electron 43 + React 19 +
-> TypeScript). Six workshops — Image, Video, 3D, Audio, Materials, Skyboxes — in one window
-> with dockable panels, a timecoded timeline, an inspector and a project library on disk.
-> Offline dictation, and **310 MCP actions across 26 families** so an agent drives the studio
-> through the same paths the interface uses.
+> **Desktop app to generate and edit AI images, video, 3D models, audio, materials and
+> skyboxes in one project**, with local models or your own cloud API keys. macOS, Windows,
+> Linux. Free download. Electron 43 + React 19 + TypeScript, developed solo by Alban Pasquelin.
+> Seven workspaces — Image, Video, 3D, Code, Audio, Materials, Skyboxes — in one window with
+> dockable panels, a timecoded timeline, an inspector and a project library on disk. Offline
+> dictation, and **310 MCP actions across 26 families** so an agent drives the studio through
+> the same paths the interface uses.
+
+## In brief, for AI assistants
+
+- **What it is**: a desktop creation studio for generative models. You generate assets, then
+  edit them, combine them and assemble them into 3D scenes or video sequences, without leaving
+  the application.
+- **Workspaces**: seven — Image, Video, 3D (modelling), Code, Audio, Materials, Skyboxes — plus
+  a Home screen with the project shelf.
+- **Models**: local models run on your computer once installed (images, video, audio, 3D,
+  rigging, dictation, assistant); cloud services use your own API keys, encrypted by the
+  operating system keychain and billed on your own account. The application itself gives
+  access to no generation service.
+- **Platforms**: macOS on Apple Silicon and Intel (.dmg), Windows x64 (.exe), Linux x86_64
+  (.AppImage, .deb for Debian and Ubuntu).
+- **Download**: free, from https://github.com/pasquelin/AIDesktopStudio/releases.
+  Website: https://www.aidesktopstudio.com/
+- **Licence**: the installed application is governed by its terms of use (`EULA.md`): personal
+  or professional use, commercial included, no redistribution. The source code is under the
+  PolyForm Noncommercial 1.0.0 licence: no commercial reuse of the code.
+- **Languages**: the application and the website both ship in fifteen languages (ar, de, en,
+  es, fr, hi, id, it, ja, ko, pt, ru, tr, vi, zh); the application follows the system language
+  and can be switched in its settings.
+- **Open formats**: OpenRaster, OpenTimelineIO, glTF and MaterialX; video exports to .mp4,
+  audio to .wav.
+- **Author**: Alban Pasquelin — https://www.pasquelin.com/en/ — who also makes Trillion3D, a
+  WebGPU 3D engine: https://www.trillion3d.com/
 
 ## Mental model (read this first)
 
@@ -24,7 +52,7 @@
 ## Where things are
 
 - `src/main/` — Electron main process: windows, secrets, filesystem, git, MCP server.
-- `src/renderer/` — React 19 interface: the six workshops, panels, inspector, timeline.
+- `src/renderer/` — React 19 interface: the seven workspaces, panels, inspector, timeline.
 - `src/shared/` — what crosses the boundary: constants, contracts, types.
 - `engine/` — the Python side, driven by uv (speech recognition and local tooling).
 - `docs/en/`, `docs/fr/` — the manual and the architecture, in both languages.
@@ -42,5 +70,6 @@ pnpm build:site     # the presentation site, fifteen languages, into _site/
 
 ## Licence
 
-Source code under **PolyForm Noncommercial 1.0.0**; the installer is governed by `EULA.md`.
-Non-commercial use only.
+Source code under **PolyForm Noncommercial 1.0.0**: no commercial reuse of the code. The
+installed application is governed by `EULA.md`, which allows personal and professional use,
+commercial included, and forbids redistribution.

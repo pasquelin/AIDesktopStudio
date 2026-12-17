@@ -8,10 +8,9 @@
     "ogLocale": "de_DE"
   },
   "head": {
-    "title": "AI Desktop Studio — Vorstellen. Generieren. Gestalten.",
-    "description": "Multimodale Desktop-Anwendung: Bild, Video, 3D, Audio, Texturen und Skyboxen in einer Oberfläche mit andockbaren Panels. Diktat offline und Steuerung über einen MCP-Server.",
-    "ogTitle": "AI Desktop Studio — Vorstellen. Generieren. Gestalten.",
-    "ogDescription": "Sechs Generierungswerkstätten in einem einzigen Fenster. Electron, React 19, TypeScript. macOS, Windows, Linux."
+    "title": "AI Desktop Studio — KI-Generator für Bilder, Video und 3D",
+    "description": "Desktop-App, um mit KI Bilder, Videos, 3D-Modelle, Audio und Materialien in einem Projekt zu erzeugen und zu bearbeiten – lokal oder mit eigenen API-Schlüsseln.",
+    "ogImageAlt": "Der 3D-Arbeitsbereich von AI Desktop Studio: ein geriggter Roboter im Viewport, links die Bibliothek, rechts der Inspektor."
   },
   "nav": {
     "skip": "Zum Inhalt springen",
@@ -31,7 +30,7 @@
     "workshopsLabel": "Werkstätten"
   },
   "hero": {
-    "eyebrow": "Vorstellen. Generieren. Gestalten.",
+    "eyebrow": "KI-Generator für Bilder, Video und 3D auf dem Desktop",
     "lede": "Von Bildern zu Klang, von Video zu 3D. Erstellen und verfeinern Sie Ihre Werke in einem Projekt.",
     "browse": "Studio entdecken",
     "meta": {
@@ -357,14 +356,45 @@
     "unavailable": "Für diese Version nicht veröffentlicht",
     "available": "Herunterladen · {size}"
   },
+  "faq": {
+    "eyebrow": "Fragen",
+    "title": "Häufige Fragen.",
+    "items": {
+      "0": {
+        "q": "Ist AI Desktop Studio kostenlos?",
+        "a": "Ja, Download und Installation der Anwendung sind kostenlos. Generierungen in der Cloud rechnet der verbundene Dienst über Ihr eigenes Konto ab."
+      },
+      "1": {
+        "q": "Läuft es lokal, oder brauche ich API-Schlüssel?",
+        "a": "Beides geht. Lokale Modelle laufen nach der Installation auf Ihrem Computer; Cloud-Dienste nutzen Ihre eigenen API-Schlüssel, die Ihr Betriebssystem verschlüsselt und die nie an die Oberfläche gelangen."
+      },
+      "2": {
+        "q": "Auf welchen Systemen läuft es?",
+        "a": "macOS auf Apple Silicon und Intel, Windows x64 sowie Linux als AppImage oder als .deb-Paket für Debian und Ubuntu."
+      },
+      "3": {
+        "q": "Darf ich es für kommerzielle Arbeit nutzen?",
+        "a": "Die installierte Anwendung darf laut ihren Nutzungsbedingungen privat oder beruflich genutzt werden, auch kommerziell; weitergeben darf man sie nicht. Der Quellcode steht unter der Lizenz PolyForm Noncommercial 1.0.0, die keine kommerzielle Wiederverwendung erlaubt."
+      },
+      "4": {
+        "q": "Welche Dateiformate verwendet es?",
+        "a": "Offene Formate, die auch andere Programme lesen: OpenRaster für Bilder, OpenTimelineIO für den Schnitt, glTF für 3D und MaterialX für Materialien. Video wird als .mp4 exportiert, Audio als .wav."
+      },
+      "5": {
+        "q": "In welchen Sprachen ist es verfügbar?",
+        "a": "Die Anwendung und diese Website gibt es in fünfzehn Sprachen; die Anwendung folgt der Sprache Ihres Systems, und Sie können sie in den Einstellungen ändern."
+      }
+    }
+  },
   "foot": {
     "groups": {
       "0": "AI Desktop Studio",
       "1": "Werkstätten",
       "2": "Ressourcen",
-      "3": "Kontakt"
+      "3": "Kontakt",
+      "4": "Vom selben Autor"
     },
-    "about": "Multimodale Desktop-Anwendung, allein entwickelt. Electron, React, TypeScript.",
+    "about": "KI-Kreativstudio für den Desktop, allein entwickelt von Alban Pasquelin. Electron, React, TypeScript.",
     "resources": {
       "0": "Download",
       "1": "Lizenz"
@@ -373,7 +403,10 @@
     "docsLink": "Dokumentation",
     "changelog": "Änderungen",
     "docsFr": "Docs 🇫🇷",
-    "docsEn": "Docs 🇬🇧"
+    "docsEn": "Docs 🇬🇧",
+    "trillion": "Trillion3D, WebGPU-3D-Engine",
+    "authorHref": "https://www.pasquelin.com/en/",
+    "trillionHref": "https://www.trillion3d.com/de/"
   },
   "status": {
     "project": "Projekt",
@@ -457,5 +490,10 @@
     "navShort": "KI",
     "discoverScenario": "Entdecken: Scenario",
     "discoverTripo": "Entdecken: Tripo"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Diese Adresse führt ins Leere. Die Startseite von AI Desktop Studio ist nur einen Klick entfernt.",
+    "back": "Zur Startseite"
   }
 }

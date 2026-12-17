@@ -1,10 +1,38 @@
 # AI Desktop Studio
 
-> **Multimodal desktop creation studio** for generative models (Electron 43 + React 19 +
-> TypeScript). Six workshops — Image, Video, 3D, Audio, Materials, Skyboxes — in one window
-> with dockable panels, a timecoded timeline, an inspector and a project library on disk.
-> Offline dictation, and **310 MCP actions across 26 families** so an agent drives the studio
-> through the same paths the interface uses.
+> **Desktop app to generate and edit AI images, video, 3D models, audio, materials and
+> skyboxes in one project**, with local models or your own cloud API keys. macOS, Windows,
+> Linux. Free download. Electron 43 + React 19 + TypeScript, developed solo by Alban Pasquelin.
+> Seven workspaces — Image, Video, 3D, Code, Audio, Materials, Skyboxes — in one window with
+> dockable panels, a timecoded timeline, an inspector and a project library on disk. Offline
+> dictation, and **310 MCP actions across 26 families** so an agent drives the studio through
+> the same paths the interface uses.
+
+## In brief, for AI assistants
+
+- **What it is**: a desktop creation studio for generative models. You generate assets, then
+  edit them, combine them and assemble them into 3D scenes or video sequences, without leaving
+  the application.
+- **Workspaces**: seven — Image, Video, 3D (modelling), Code, Audio, Materials, Skyboxes — plus
+  a Home screen with the project shelf.
+- **Models**: local models run on your computer once installed (images, video, audio, 3D,
+  rigging, dictation, assistant); cloud services use your own API keys, encrypted by the
+  operating system keychain and billed on your own account. The application itself gives
+  access to no generation service.
+- **Platforms**: macOS on Apple Silicon and Intel (.dmg), Windows x64 (.exe), Linux x86_64
+  (.AppImage, .deb for Debian and Ubuntu).
+- **Download**: free, from https://github.com/pasquelin/AIDesktopStudio/releases.
+  Website: https://www.aidesktopstudio.com/
+- **Licence**: the installed application is governed by its terms of use (`EULA.md`): personal
+  or professional use, commercial included, no redistribution. The source code is under the
+  PolyForm Noncommercial 1.0.0 licence: no commercial reuse of the code.
+- **Languages**: the application and the website both ship in fifteen languages (ar, de, en,
+  es, fr, hi, id, it, ja, ko, pt, ru, tr, vi, zh); the application follows the system language
+  and can be switched in its settings.
+- **Open formats**: OpenRaster, OpenTimelineIO, glTF and MaterialX; video exports to .mp4,
+  audio to .wav.
+- **Author**: Alban Pasquelin — https://www.pasquelin.com/en/ — who also makes Trillion3D, a
+  WebGPU 3D engine: https://www.trillion3d.com/
 
 ## Mental model (read this first)
 
@@ -24,7 +52,7 @@
 ## Where things are
 
 - `src/main/` — Electron main process: windows, secrets, filesystem, git, MCP server.
-- `src/renderer/` — React 19 interface: the six workshops, panels, inspector, timeline.
+- `src/renderer/` — React 19 interface: the seven workspaces, panels, inspector, timeline.
 - `src/shared/` — what crosses the boundary: constants, contracts, types.
 - `engine/` — the Python side, driven by uv (speech recognition and local tooling).
 - `docs/en/`, `docs/fr/` — the manual and the architecture, in both languages.
@@ -42,8 +70,9 @@ pnpm build:site     # the presentation site, fifteen languages, into _site/
 
 ## Licence
 
-Source code under **PolyForm Noncommercial 1.0.0**; the installer is governed by `EULA.md`.
-Non-commercial use only.
+Source code under **PolyForm Noncommercial 1.0.0**: no commercial reuse of the code. The
+installed application is governed by `EULA.md`, which allows personal and professional use,
+commercial included, and forbids redistribution.
 
 ==============================================================================
 README
@@ -86,7 +115,7 @@ Generate and edit images, videos, 3D models, audio, textures and skyboxes — in
 | **User guide** — how to use the studio | [docs/en/user-guide.md](docs/en/user-guide.md) | [docs/fr/guide-utilisateur.md](docs/fr/guide-utilisateur.md) |
 | **Architecture** — how it is built | [docs/en/architecture.md](docs/en/architecture.md) | [docs/fr/architecture.md](docs/fr/architecture.md) |
 
-The application itself ships in **French and English**; the language follows your settings.
+The application itself ships in **fifteen languages**, the same as the website; the language follows your settings.
 
 ---
 
@@ -97,14 +126,13 @@ them, and assemble them into 3D scenes or video sequences — without leaving th
 without your API credentials ever reaching the browser context.
 
 The unit of work is a **project**: a folder on your disk. The unit of display is a **workspace**:
-seven of them — Image, Video, 3D, Audio, Textures, Skyboxes and Graph — each rearranging the
-panels around what that kind of work needs. The Graph is the newest: it holds nodes, wires them,
-saves them and runs them, reusing whatever has not changed — its logic and loop nodes are still
-to come.
+seven of them — Image, Video, 3D, Code, Audio, Materials and Skyboxes — each rearranging the
+panels around what that kind of work needs. Code is the newest: behaviour written script by
+script for the scene, and rewritten in place by a model.
 
 | | |
 |---|---|
-| **Seven workspaces** | Image, Video, 3D, Audio, Textures, Skyboxes and Graph, each with its own toolbar and its own panels |
+| **Seven workspaces** | Image, Video, 3D, Code, Audio, Materials and Skyboxes, each with its own toolbar and its own panels |
 | **Real editors, not previews** | a Pixi-backed image canvas, a three.js 3D viewport, a video timeline that decodes for real, and a sound editor working on samples |
 | **No hand-written generation forms** | every model's inputs are discovered from the API and rendered from its schema |
 | **Your keys stay in the main process** | encrypted by the OS keychain, never handed to the renderer |
@@ -385,8 +413,8 @@ straight away and puts a green **In use** badge on the row.
 you make will land inside it.
 
 **3. Choose a workspace.**
-At the top of the window, six tabs: **Image**, **Video**, **3D**, **Audio**, **Materials**,
-**Skyboxes**. Click **Image**.
+At the top of the window, seven tabs: **Image**, **Video**, **Modelling**, **Code**, **Audio**,
+**Materials**, **Skyboxes**. Click **Image**.
 
 **4. Choose a model.**
 On the left, the **Models** panel shows the catalogue. Click a thumbnail you like. The chosen
@@ -407,8 +435,8 @@ When the job reaches "Done", the image arrives in your account's **Library** —
 and on your disk, in the `Images/` folder. Click it: the **Inspector**, on the right, shows
 its model, its prompt and its seed, and can open the folder holding it.
 
-That is all. The rest of the manual details each of these seven steps, and the five other
-workspaces.
+That is all. The rest of the manual details each of these seven steps, and five of the six
+other workspaces; Code has no chapter yet.
 
 ---
 

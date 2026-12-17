@@ -8,10 +8,9 @@
     "ogLocale": "tr_TR"
   },
   "head": {
-    "title": "AI Desktop Studio — Hayal et. Üret. Yarat.",
-    "description": "Çok kipli masaüstü uygulaması: görüntü, video, 3B, ses, dokular ve gökkutuları, yerleştirilebilir panellerden oluşan bir arayüzde. Çevrimdışı dikte ve MCP sunucusu üzerinden yönetim.",
-    "ogTitle": "AI Desktop Studio — Hayal et. Üret. Yarat.",
-    "ogDescription": "Altı üretim atölyesi tek bir pencerede. Electron, React 19, TypeScript. macOS, Windows, Linux."
+    "title": "AI Desktop Studio — yapay zekâ görsel, video ve 3D üreteci",
+    "description": "Görsel, video, 3D model, ses ve malzemeleri tek projede yapay zekâyla üreten ve düzenleyen masaüstü uygulaması; yerelde ya da kendi API anahtarlarınızla.",
+    "ogImageAlt": "AI Desktop Studio'nun 3D alanı: görüntü alanında iskeletli bir robot, solda kütüphane, sağda denetçi."
   },
   "nav": {
     "skip": "İçeriğe geç",
@@ -31,7 +30,7 @@
     "workshopsLabel": "Atölyeler"
   },
   "hero": {
-    "eyebrow": "Hayal et. Üret. Yarat.",
+    "eyebrow": "Masaüstü için yapay zekâ görsel, video ve 3D üreteci",
     "lede": "Görüntüden sese, videodan 3B’ye. Tek projede üretin ve çalışmalarınızı geliştirin.",
     "browse": "Stüdyoyu keşfet",
     "meta": {
@@ -357,14 +356,45 @@
     "unavailable": "Bu sürüm için yayınlanmadı",
     "available": "İndir · {size}"
   },
+  "faq": {
+    "eyebrow": "Sorular",
+    "title": "Sık sorulan sorular.",
+    "items": {
+      "0": {
+        "q": "AI Desktop Studio ücretsiz mi?",
+        "a": "Evet, uygulamayı indirmek ve kurmak ücretsizdir. Buluttaki üretimler, bağladığınız hizmet tarafından kendi hesabınız üzerinden ücretlendirilir."
+      },
+      "1": {
+        "q": "Yerelde mi çalışır, yoksa API anahtarı mı gerekir?",
+        "a": "İkisi de olur. Yerel modeller kurulduktan sonra bilgisayarınızda çalışır; bulut hizmetleri kendi API anahtarlarınızı kullanır. Anahtarlar sisteminiz tarafından şifrelenir ve arayüze asla verilmez."
+      },
+      "2": {
+        "q": "Hangi sistemlerde çalışır?",
+        "a": "Apple Silicon ve Intel üzerinde macOS, Windows x64 ve Debian ile Ubuntu için AppImage ya da .deb paketi olarak Linux."
+      },
+      "3": {
+        "q": "Ticari işlerde kullanabilir miyim?",
+        "a": "Kurulu uygulama, kullanım koşullarına göre ticari amaçlar dahil kişisel ya da mesleki amaçlarla kullanılabilir; yeniden dağıtılamaz. Kaynak kod, ticari yeniden kullanıma izin vermeyen PolyForm Noncommercial 1.0.0 lisansı altındadır."
+      },
+      "4": {
+        "q": "Hangi dosya biçimlerini kullanır?",
+        "a": "Başka yazılımların da okuduğu açık biçimler: görseller için OpenRaster, kurgu için OpenTimelineIO, 3D için glTF ve malzemeler için MaterialX. Video .mp4, ses .wav olarak dışa aktarılır."
+      },
+      "5": {
+        "q": "Hangi dillerde kullanılabilir?",
+        "a": "Uygulama ve bu site on beş dilde sunulur; uygulama sisteminizin dilini izler ve bunu ayarlarından değiştirebilirsiniz."
+      }
+    }
+  },
   "foot": {
     "groups": {
       "0": "AI Desktop Studio",
       "1": "Atölyeler",
       "2": "Kaynaklar",
-      "3": "İletişim"
+      "3": "İletişim",
+      "4": "Aynı yazardan"
     },
-    "about": "Çok kipli masaüstü uygulaması, tek başına geliştirildi. Electron, React, TypeScript.",
+    "about": "Masaüstü için yapay zekâ yaratım stüdyosu, Alban Pasquelin tarafından tek başına geliştiriliyor. Electron, React, TypeScript.",
     "resources": {
       "0": "İndirme",
       "1": "Lisans"
@@ -373,7 +403,10 @@
     "docsLink": "Belgeler",
     "changelog": "Değişiklikler",
     "docsFr": "Belgeler 🇫🇷",
-    "docsEn": "Belgeler 🇬🇧"
+    "docsEn": "Belgeler 🇬🇧",
+    "trillion": "Trillion3D, WebGPU 3D motoru",
+    "authorHref": "https://www.pasquelin.com/en/",
+    "trillionHref": "https://www.trillion3d.com/tr/"
   },
   "status": {
     "project": "proje",
@@ -457,5 +490,10 @@
     "navShort": "AI",
     "discoverScenario": "Keşfet: Scenario",
     "discoverTripo": "Keşfet: Tripo"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "text": "Bu adres hiçbir yere çıkmıyor. AI Desktop Studio ana sayfası bir tık uzağınızda.",
+    "back": "Ana sayfaya dön"
   }
 }

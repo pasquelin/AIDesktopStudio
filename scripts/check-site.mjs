@@ -18,6 +18,7 @@
  *   node scripts/check-site.mjs
  */
 import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -49,10 +50,17 @@ try {
 
 const cheminDe = (lang) => (lang === DEFAUT ? '' : `${lang}/`)
 const pages = []
+const erreurs = []
 for (const l of langues) {
   const chemin = join(sortie, cheminDe(l.meta.lang), 'index.html')
   pages.push({ lang: l.meta.lang, html: await readFile(chemin, 'utf8') })
+  const erreur = join(sortie, cheminDe(l.meta.lang), '404.html')
+  if (existsSync(erreur)) erreurs.push({ lang: l.meta.lang, html: await readFile(erreur, 'utf8') })
 }
+// Ce que le build écrit à la racine du site, lu avant d'effacer la sortie.
+const lireSiPresent = async (nom) => (existsSync(join(sortie, nom)) ? readFile(join(sortie, nom), 'utf8') : null)
+const sitemap = await lireSiPresent('sitemap.xml')
+const publies = new Set(await readdir(sortie))
 await rm(sortie, { recursive: true, force: true })
 
 const nu = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()
@@ -173,10 +181,13 @@ for (const { href } of liens) {
 /* ------------------------------------------------ les marqueurs non remplis */
 /* Un `{{marqueur}}` resté dans une page PUBLIÉE, c'est le gabarit qui s'affiche au visiteur. Cette
    règle ne double pas la vérification de clés du moteur : elle attrape ce qu'aucune clé absente ne
-   signale — un fragment injecté trop tard pour être balayé, ce qui est arrivé au partiel. */
+   signale — un fragment injecté trop tard pour être balayé, ce qui est arrivé au partiel. Seule la
+   syntaxe du moteur compte (`{{a.b}}`, `{{#each a}}`, `{{.q}}`, `{{/each}}`) : un exemple JSX montré
+   sur la page, `style={{ height: '100vh' }}`, n'est pas un marqueur. */
 const sansCommentaires = (html) => html.replace(/<!--[\s\S]*?-->/g, '')
+const MARQUEUR = /\{\{(?:#each |\/)?\.?[\w.]+\}\}/g
 for (const { lang, html } of pages) {
-  const restants = [...new Set(sansCommentaires(html).match(/\{\{[^{}]*\}\}/g) ?? [])]
+  const restants = [...new Set(sansCommentaires(html).match(MARQUEUR) ?? [])]
   if (restants.length > 0) {
     const extrait = restants.slice(0, 4).join(', ') + (restants.length > 4 ? ', …' : '')
     griefs.push(`« ${lang} » publie ${restants.length} marqueurs de gabarit en clair : ${extrait}`)
@@ -208,6 +219,101 @@ for (const [chemin, lang] of [...cibles].sort()) {
   } catch {
     griefs.push(`« ${chemin} » n'est pas dans HEAD, lié par la vitrine « ${lang} ».`)
   }
+}
+
+/* ------------------------------------------------------------ le référencement */
+/* Ce qu'un moteur lit avant tout le reste, page par page : un titre que la page de résultats ne
+   coupe pas, une description assez longue pour être reprise telle quelle, une adresse de partage
+   qui est bien celle de la page, et des données structurées qui se lisent. Chacune de ces fautes
+   passe inaperçue à l'œil : la page s'affiche pareil. */
+const ADRESSE = repo.site.url
+const texteDe = (html) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .trim()
+const balise = (html, motif) => html.match(motif)?.[1] ?? null
+// Écritures où un caractère porte un mot ou presque : 160 signes y disent trois fois plus, les
+// seuils pensés pour l'alphabet latin n'y ont pas de sens.
+const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/
+for (const { lang, html } of pages) {
+  const titre = balise(html, /<title>([^<]*)<\/title>/)
+  const description = balise(html, /<meta name="description" content="([^"]*)"/)
+  const canonique = balise(html, /<link rel="canonical" href="([^"]+)"/)
+  const ogUrl = balise(html, /<meta property="og:url" content="([^"]+)"/)
+  const titreLu = titre && texteDe(titre)
+  if (!titre) griefs.push(`« ${lang} » n'a pas de <title>.`)
+  else if ([...titreLu].length > 60) {
+    griefs.push(`« ${lang} » : titre de ${[...titreLu].length} signes, 60 au plus — « ${titreLu} ».`)
+  }
+  if (!description) griefs.push(`« ${lang} » n'a pas de meta description.`)
+  else if (!CJK.test(description)) {
+    const n = [...texteDe(description)].length
+    if (n < 70 || n > 160) griefs.push(`« ${lang} » : description de ${n} signes, attendu entre 70 et 160.`)
+  }
+  if (canonique !== `${ADRESSE}${cheminDe(lang)}`) {
+    griefs.push(`« ${lang} » : l'adresse canonique est ${canonique}, attendu ${ADRESSE}${cheminDe(lang)}.`)
+  }
+  if (ogUrl !== canonique) griefs.push(`« ${lang} » : og:url (${ogUrl}) diffère de l'adresse canonique (${canonique}).`)
+}
+/* Une FAQPage déclare des questions que le lecteur doit trouver sur la page : une réponse visible
+   seulement des moteurs est ce que Google sanctionne. Chaque question et chaque réponse du JSON-LD
+   doivent donc se lire dans le texte de la page, scripts exclus. */
+const visible = (html) =>
+  texteDe(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' '))
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+for (const { lang, html, page } of [
+  ...pages.map((p) => ({ ...p, page: 'index.html' })),
+  ...erreurs.map((p) => ({ ...p, page: '404.html' })),
+]) {
+  let texte = null
+  for (const [, bloc] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let graphe
+    try {
+      graphe = JSON.parse(bloc)
+    } catch (erreur) {
+      griefs.push(`« ${lang} » ${page} : JSON-LD illisible — ${erreur.message}`)
+      continue
+    }
+    const questions = (graphe['@graph'] ?? [graphe])
+      .filter((n) => [n['@type']].flat().includes('FAQPage'))
+      .flatMap((n) => [n.mainEntity ?? []].flat())
+    for (const q of questions) {
+      texte ??= visible(html)
+      for (const phrase of [q.name, q.acceptedAnswer?.text]) {
+        if (phrase && !texte.includes(phrase.replace(/\s+/g, ' '))) {
+          griefs.push(`« ${lang} » ${page} : la FAQPage déclare un texte absent de la page — « ${phrase.slice(0, 60)}… ».`)
+        }
+      }
+    }
+  }
+}
+if (!pages.every(({ html }) => html.includes('application/ld+json'))) {
+  griefs.push('une page au moins ne déclare aucune donnée structurée (JSON-LD).')
+}
+if (repo.site.notFound && erreurs.length !== pages.length) {
+  griefs.push(`${erreurs.length} pages 404 pour ${pages.length} langues.`)
+}
+
+/* Le sitemap date chaque adresse : sans <lastmod>, un moteur n'a aucune raison de revenir lire
+   une page qu'il connaît déjà. */
+if (!sitemap) griefs.push('aucun sitemap.xml dans la sortie.')
+else {
+  const urls = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? []
+  if (urls.length !== pages.length) griefs.push(`le sitemap liste ${urls.length} adresses pour ${pages.length} langues.`)
+  const sansDate = urls.filter((u) => !/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(u)).length
+  if (sansDate) griefs.push(`${sansDate} adresses du sitemap sans <lastmod>.`)
+  if (urls.some((u) => !u.includes('hreflang="x-default"'))) griefs.push('le sitemap omet le repli x-default.')
+}
+
+/* `llms.txt` à la racine du dépôt n'aide personne s'il n'est pas servi à la racine du site :
+   c'est la seule adresse où les assistants IA le cherchent. */
+for (const nom of ['llms.txt', 'llms-full.txt']) {
+  if (existsSync(join(ROOT, nom)) && !publies.has(nom)) griefs.push(`${nom} existe dans le dépôt mais n'est pas publié à la racine du site.`)
 }
 
 /* --------------------------------------------------------------- les langues */
