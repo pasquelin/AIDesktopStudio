@@ -443,9 +443,6 @@ for (const locale of locales) {
     seo: seoHead(locale, url, ogAlternates),
     langSwitch,
     jsonld: structuredData(locale, url),
-    ogLocale: locale.meta.ogLocale,
-    // Gabarits qui écrivent encore leurs balises og eux-mêmes (map3D, panels).
-    localeAlternates: ogAlternates.join('\n    '),
   }
 
   await mkdir(join(out, dir), { recursive: true })
