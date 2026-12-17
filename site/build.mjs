@@ -111,7 +111,9 @@ if (config.releaseManifest && existsSync(join(HERE, config.releaseManifest))) {
 
 /* Date du dernier changement RÉEL d'une langue, d'après git : son dictionnaire, ou ce qui est
    commun à toutes (gabarit, partiels, assets). La date du build mentirait — chaque déploiement
-   rajeunirait toutes les pages. Sans historique (archive, clone superficiel), aujourd'hui. */
+   rajeunirait toutes les pages. Sans historique (archive), aujourd'hui ; un clone superficiel ne
+   connaît que son dernier commit et en donnerait la date partout : la publication prend tout
+   l'historique (`fetch-depth: 0` dans pages.yml). */
 const today = new Date().toISOString().slice(0, 10)
 const gitLog = (...args) => {
   try {
@@ -345,8 +347,14 @@ async function fingerprint(file) {
   fingerprints.set(file, hash)
   return hash
 }
-/** Les modules d'un dossier, chemins relatifs en `/`, pour les préfixes d'une importmap. */
-async function modulesIn(folder) {
+/** Les modules d'un dossier, chemins relatifs en `/`, pour les préfixes d'une importmap. Lus une
+    fois par dossier : chaque page de chaque langue porte la même importmap. */
+const folderModules = new Map()
+function modulesIn(folder) {
+  if (!folderModules.has(folder)) folderModules.set(folder, listModules(folder))
+  return folderModules.get(folder)
+}
+async function listModules(folder) {
   const entries = await readdir(folder, { recursive: true, withFileTypes: true })
   return entries
     .filter((entry) => entry.isFile() && SCRIPT.test(entry.name))
