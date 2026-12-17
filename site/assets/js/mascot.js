@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createMascotPlayback } from './mascotPlayback.js';
 import { createMascotBehavior, mascotTravel, mascotEntry, mascotIdleClips } from './mascotBehavior.js';
 
@@ -32,14 +31,80 @@ export function createMascot(scene) {
   let model = null;
 
   let lastFrame = null;
+  let stalled = 0;
   let initialHero = window.scrollY === 0 && ['', '#accueil', '#contenu'].includes(window.location.hash);
   const cancelInitialHero = () => { initialHero = false; };
   window.addEventListener('scroll', cancelInitialHero, { passive: true });
 
+  /* Une animation n'est téléchargée que lorsqu'elle va servir : les douze pèsent 9,6 Mo, et les
+     charger toutes à l'arrivée saturait le réseau et le fil pendant que la page s'affichait. */
+  const clips = new Map();
+  function clipOf(name) {
+    if (!clips.has(name)) {
+      clips.set(name, (async () => {
+        const response = await fetch(new URL(`../models/${name}.json`, import.meta.url));
+        if (!response.ok) throw new Error(`Animation ${name} : ${response.status}`);
+        return THREE.AnimationClip.parse(await response.json());
+      })());
+    }
+    return clips.get(name);
+  }
+  const pending = new Map();
+  const failures = new Map();
+  function want(name) {
+    if (!pending.has(name)) {
+      const loading = (async () => {
+        const loadedAction = mixer.clipAction(await clipOf(name));
+        loadedAction.setLoop(THREE.LoopOnce, 1);
+        loadedAction.clampWhenFinished = true;
+        actions.set(name, loadedAction);
+        failures.delete(name);
+      })();
+      pending.set(name, loading);
+      /* Un échec n'est pas définitif (réseau coupé un instant) : l'animation est oubliée après une
+         pause qui double à chaque échec, bornée à 30 s, et redemandée seulement si elle sert encore.
+         Pendant la pause l'échec reste en place — sans quoi chaque image relancerait la requête. */
+      loading.catch(error => {
+        console.error('La mascotte 3D n’a pas pu charger une animation.', error);
+        const attempt = (failures.get(name) ?? 0) + 1;
+        failures.set(name, attempt);
+        setTimeout(() => {
+          clips.delete(name);
+          pending.delete(name);
+        }, Math.min(30, 2 ** attempt) * 1000);
+      });
+    }
+    return pending.get(name);
+  }
+
+  const idle = callback => ('requestIdleCallback' in window ? window.requestIdleCallback(callback, { timeout: 3000 }) : setTimeout(callback, 400));
+  const later = () => new Promise(resolve => idle(resolve));
+
+  /* Une animation à la fois, et seulement quand le fil est libre. Les poses de repos et la marche
+     suivent le salut de quelques secondes : elles partent dès que la mascotte est prête. Les danses
+     (5,4 Mo) attendent qu'elle se repose, ou qu'une section où danser entre en vue. */
+  async function prefetch(names) {
+    for (const name of names) {
+      await later();
+      try { await want(name); } catch { /* déjà signalé par want */ }
+    }
+  }
+  let dancesQueued = false;
+  function queueDances() {
+    if (dancesQueued) return;
+    dancesQueued = true;
+    void prefetch(danceClips);
+  }
+
+  async function loadModel() {
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    return new GLTFLoader().loadAsync(new URL('../models/HeroMedium.glb', import.meta.url).href);
+  }
+
   async function load() {
     try {
-      const file = await new GLTFLoader().loadAsync(new URL('../models/HeroMedium.glb', import.meta.url).href);
-      const response = await fetch(new URL('../models/clips.json', import.meta.url));
+      // Modèle, bornes et saluts partent ensemble : seul `clipAction` a besoin du modèle chargé.
+      const [file, response] = await Promise.all([loadModel(), fetch(new URL('../models/clips.json', import.meta.url)), ...greetingClips.map(clipOf)]);
       if (!response.ok) throw new Error(`Animation : ${response.status}`);
       bounds = await response.json();
       extent = { height: Math.max(...Object.values(bounds).map(box => box.maxY)), width: Math.max(...Object.values(bounds).map(box => box.maxX - box.minX)) };
@@ -61,23 +126,32 @@ export function createMascot(scene) {
       });
       pivot.add(root);
       mixer = new THREE.AnimationMixer(root);
-      for (const name of [...greetingClips, ...danceClips, ...mascotIdleClips, 'Walking']) {
-        const response = await fetch(new URL(`../models/${name}.json`, import.meta.url));
-        if (!response.ok) throw new Error(`Animation ${name} : ${response.status}`);
-        const clip = THREE.AnimationClip.parse(await response.json());
-        const loadedAction = mixer.clipAction(clip);
-        loadedAction.setLoop(THREE.LoopOnce, 1);
-        loadedAction.clampWhenFinished = true;
-        actions.set(name, loadedAction);
-      }
+      // Les deux saluts ouvrent toute apparition dans le héros : la mascotte n'entre pas sans eux.
+      await Promise.all(greetingClips.map(want));
       advance = createMascotPlayback(5.1, createMascotBehavior(bounds), candidate => mascotEntry(candidate, bounds), initialHero && window.scrollY === 0);
       window.removeEventListener('scroll', cancelInitialHero);
       document.documentElement.dataset.mascot = 'ready';
+      void prefetch([...mascotIdleClips, 'Walking']);
     } catch (error) {
       document.documentElement.dataset.mascot = 'unavailable';
       console.error('La mascotte 3D n’a pas pu être chargée.', error);
     }
   }
+
+  /* Rien n'est demandé avant que la page soit affichée et le fil libre, ou avant le premier geste
+     du visiteur s'il vient plus tôt : la mascotte est un décor, pas le contenu (LCP ≈ 38 s mesurés
+     sur mobile le 17/12 quand modèle et animations partaient dès l'arrivée). */
+  let started = false;
+  const GESTURES = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+  function start() {
+    if (started) return;
+    started = true;
+    for (const gesture of GESTURES) window.removeEventListener(gesture, start);
+    void load();
+  }
+  for (const gesture of GESTURES) window.addEventListener(gesture, start, { passive: true });
+  if (document.readyState === 'complete') idle(start);
+  else window.addEventListener('load', () => idle(start), { once: true });
 
   function fitted(id, top, floor, width, height) {
     const style = getComputedStyle(document.documentElement);
@@ -135,30 +209,48 @@ export function createMascot(scene) {
     action.setEffectiveWeight(outgoing && outgoing !== action ? transition : 1);
   }
 
-  void load();
-
   return {
     update({ time, reduced, scrollY, height }) {
       if (!advance) return;
       const elapsed = lastFrame === null ? 0 : Math.min(0.1, Math.max(0, time - lastFrame));
       lastFrame = time;
       const next = candidate(scrollY, window.innerWidth, height);
+      // La danse d'une section est connue dès qu'elle entre en vue, avant que la mascotte s'y pose.
+      // Mouvement réduit : la mascotte n'est jamais montrée, donc rien n'est téléchargé pour elle.
       if (reduced) { pivot.visible = false; return; }
-      const state = advance(time, scrollY, next, `${window.innerWidth}:${height}`);
+      if (next) void want(next.clip);
+      const state = advance(time - stalled, scrollY, next, `${window.innerWidth}:${height}`);
       pivot.visible = state.opacity > 0 && state.placement !== null;
       if (!state.placement) {
         return;
       }
-      if (state.placement !== previous) setPlacement(state.placement);
+      /* Une animation pas encore arrivée suspend l'horloge de la mise en scène : elle commencera à sa
+         première image, et non au milieu. Au même endroit, l'animation précédente reste à l'écran
+         en attendant ; ailleurs, il n'y a pas de pose à garder. Un départ (défilement) n'attend pas. */
+      const holding = !actions.has(state.placement.clip);
+      if (holding) {
+        void want(state.placement.clip);
+        if (!state.exiting) stalled += elapsed;
+        if (previous?.id !== state.placement.id) {
+          pivot.visible = false;
+          return;
+        }
+      } else if (state.placement !== previous) setPlacement(state.placement);
+      if (previous.kind === 'idle' || previous.id !== 'hero') queueDances();
       const anchor = previous.id === 'hero' ? hero : document.getElementById(previous.id);
       pivot.position.y = height / 2 - anchor.getBoundingClientRect().bottom;
-      const traveled = previous.kind === 'walk' ? mascotTravel(bounds.Walking.travel, bounds.Walking.duration, state.time) * previous.size : 0;
-      const offset = previous.kind === 'walk' ? previous.from + Math.sign(previous.to - previous.from) * traveled : previous.to;
-      pivot.position.x = previous.x + offset * (previous.side === 'right' ? -1 : 1);
-      transition = Math.min(1, transition + elapsed / 0.35);
-      pivot.rotation.y = previous.yawFrom + (previous.yaw - previous.yawFrom) * transition;
-      action.time = previous.loop ? (state.time + phaseOffset) % action.getClip().duration : state.time;
-      blendActions();
+      if (holding) {
+        // Une boucle sur place continue ; une marche ou un geste fini reste sur sa dernière pose.
+        if (previous.loop && previous.kind !== 'walk') action.time = (action.time + elapsed) % action.getClip().duration;
+      } else {
+        const traveled = previous.kind === 'walk' ? mascotTravel(bounds.Walking.travel, bounds.Walking.duration, state.time) * previous.size : 0;
+        const offset = previous.kind === 'walk' ? previous.from + Math.sign(previous.to - previous.from) * traveled : previous.to;
+        pivot.position.x = previous.x + offset * (previous.side === 'right' ? -1 : 1);
+        transition = Math.min(1, transition + elapsed / 0.35);
+        pivot.rotation.y = previous.yawFrom + (previous.yaw - previous.yawFrom) * transition;
+        action.time = previous.loop ? (state.time + phaseOffset) % action.getClip().duration : state.time;
+        blendActions();
+      }
       mixer.update(0);
       for (const [material, opacity] of materials) material.opacity = opacity * (previous.entering && !state.exiting ? 1 : state.opacity);
       document.documentElement.dataset.mascotScene = state.placement.id;

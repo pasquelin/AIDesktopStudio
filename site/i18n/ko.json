@@ -8,10 +8,9 @@
     "ogLocale": "ko_KR"
   },
   "head": {
-    "title": "AI Desktop Studio — 상상하세요. 생성하세요. 창작하세요.",
-    "description": "멀티모달 데스크톱 애플리케이션. 이미지, 영상, 3D, 오디오, 텍스처, 스카이박스를 도킹 가능한 패널 인터페이스에 담았습니다. 오프라인 받아쓰기와 MCP 서버를 통한 제어를 지원합니다.",
-    "ogTitle": "AI Desktop Studio — 상상하세요. 생성하세요. 창작하세요.",
-    "ogDescription": "여섯 개의 생성 작업실을 하나의 창에. Electron, React 19, TypeScript. macOS, Windows, Linux."
+    "title": "AI Desktop Studio — AI 이미지·동영상·3D 생성 앱",
+    "description": "이미지, 동영상, 3D 모델, 오디오, 머티리얼을 하나의 프로젝트에서 AI로 생성하고 편집하는 데스크톱 앱. 로컬 모델이나 내 API 키로 사용합니다. macOS, Windows, Linux 지원.",
+    "ogImageAlt": "AI Desktop Studio의 3D 작업 공간: 뷰포트의 리깅된 로봇, 왼쪽의 라이브러리, 오른쪽의 인스펙터."
   },
   "nav": {
     "skip": "본문으로 건너뛰기",
@@ -31,7 +30,7 @@
     "workshopsLabel": "작업 공간"
   },
   "hero": {
-    "eyebrow": "상상하세요. 생성하세요. 창작하세요.",
+    "eyebrow": "데스크톱용 AI 이미지·동영상·3D 생성기",
     "lede": "이미지에서 소리까지, 영상에서 3D까지. 하나의 프로젝트에서 생성하고 작품을 다듬으세요.",
     "browse": "스튜디오 둘러보기",
     "meta": {
@@ -357,14 +356,45 @@
     "unavailable": "이 버전에서는 아직 미출시",
     "available": "다운로드 · {size}"
   },
+  "faq": {
+    "eyebrow": "질문",
+    "title": "자주 묻는 질문",
+    "items": {
+      "0": {
+        "q": "AI Desktop Studio는 무료인가요?",
+        "a": "네, 앱 다운로드와 설치는 무료입니다. 클라우드 생성 비용은 연결한 서비스가 사용자 본인의 계정으로 청구합니다."
+      },
+      "1": {
+        "q": "로컬에서 실행되나요, 아니면 API 키가 필요한가요?",
+        "a": "둘 다 가능합니다. 로컬 모델은 설치 후 내 컴퓨터에서 실행되고, 클라우드 서비스는 내 API 키를 사용합니다. 키는 운영체제가 암호화하며 인터페이스에는 절대 전달되지 않습니다."
+      },
+      "2": {
+        "q": "어떤 운영체제에서 실행되나요?",
+        "a": "Apple Silicon 및 Intel macOS, Windows x64, 그리고 AppImage 또는 Debian·Ubuntu용 .deb 패키지 형태의 Linux입니다."
+      },
+      "3": {
+        "q": "상업적인 작업에 사용할 수 있나요?",
+        "a": "설치한 앱은 이용 약관에 따라 상업적 목적을 포함한 개인 또는 업무 용도로 사용할 수 있지만, 재배포할 수는 없습니다. 소스 코드는 상업적 재사용을 허용하지 않는 PolyForm Noncommercial 1.0.0 라이선스를 따릅니다."
+      },
+      "4": {
+        "q": "어떤 파일 형식을 사용하나요?",
+        "a": "다른 소프트웨어도 읽을 수 있는 개방형 형식입니다. 이미지는 OpenRaster, 편집은 OpenTimelineIO, 3D는 glTF, 머티리얼은 MaterialX를 사용합니다. 동영상은 .mp4, 오디오는 .wav로 내보냅니다."
+      },
+      "5": {
+        "q": "어떤 언어를 지원하나요?",
+        "a": "앱과 이 사이트는 모두 15개 언어를 지원합니다. 앱은 시스템 언어를 따르며, 설정에서 바꿀 수 있습니다."
+      }
+    }
+  },
   "foot": {
     "groups": {
       "0": "AI Desktop Studio",
       "1": "작업실",
       "2": "자료",
-      "3": "연락처"
+      "3": "연락처",
+      "4": "같은 제작자"
     },
-    "about": "멀티모달 데스크톱 애플리케이션, 혼자 개발했습니다. Electron, React, TypeScript.",
+    "about": "데스크톱용 AI 창작 스튜디오. Alban Pasquelin이 혼자 개발하고 있습니다. Electron, React, TypeScript.",
     "resources": {
       "0": "내려받기",
       "1": "라이선스"
@@ -373,7 +403,10 @@
     "docsLink": "문서",
     "changelog": "변경 내역",
     "docsFr": "문서 🇫🇷",
-    "docsEn": "문서 🇬🇧"
+    "docsEn": "문서 🇬🇧",
+    "trillion": "Trillion3D, WebGPU 3D 엔진",
+    "authorHref": "https://www.pasquelin.com/en/",
+    "trillionHref": "https://www.trillion3d.com/ko/"
   },
   "status": {
     "project": "프로젝트",
@@ -457,5 +490,10 @@
     "navShort": "AI",
     "discoverScenario": "알아보기: Scenario",
     "discoverTripo": "알아보기: Tripo"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "text": "이 주소는 아무 곳으로도 연결되지 않습니다. AI Desktop Studio 홈은 클릭 한 번이면 됩니다.",
+    "back": "홈으로 돌아가기"
   }
 }

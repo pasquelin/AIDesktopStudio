@@ -8,10 +8,9 @@
     "ogLocale": "ja_JP"
   },
   "head": {
-    "title": "AI Desktop Studio — 想像する。生成する。創り出す。",
-    "description": "マルチモーダルなデスクトップアプリ。画像、動画、3D、オーディオ、テクスチャ、スカイボックスをドッキング可能なパネル UI にまとめました。オフラインの音声入力と MCP サーバー経由の操作に対応。",
-    "ogTitle": "AI Desktop Studio — 想像する。生成する。創り出す。",
-    "ogDescription": "六つの生成ワークショップを、ひとつのウィンドウに。Electron、React 19、TypeScript。macOS、Windows、Linux。"
+    "title": "AI Desktop Studio — 画像・動画・3DのAI生成アプリ",
+    "description": "画像、動画、3Dモデル、音声、マテリアルをひとつのプロジェクトでAI生成・編集できるデスクトップアプリ。ローカルモデルでも、自分のAPIキーでも使えます。macOS、Windows、Linux対応。",
+    "ogImageAlt": "AI Desktop Studio の 3D ワークスペース。ビューポートにリグ付きのロボット、左にライブラリ、右にインスペクター。"
   },
   "nav": {
     "skip": "本文へスキップ",
@@ -31,7 +30,7 @@
     "workshopsLabel": "ワークスペース"
   },
   "hero": {
-    "eyebrow": "想像する。生成する。創り出す。",
+    "eyebrow": "画像・動画・3DのAI生成デスクトップアプリ",
     "lede": "画像から音、動画から3Dまで。同じプロジェクトで生成し、作品を磨き上げます。",
     "browse": "スタジオを探索",
     "meta": {
@@ -357,14 +356,45 @@
     "unavailable": "このバージョンでは未公開",
     "available": "ダウンロード · {size}"
   },
+  "faq": {
+    "eyebrow": "質問",
+    "title": "よくある質問",
+    "items": {
+      "0": {
+        "q": "AI Desktop Studio は無料ですか？",
+        "a": "はい、アプリのダウンロードとインストールは無料です。クラウドでの生成は、接続したサービスがあなた自身のアカウントに課金します。"
+      },
+      "1": {
+        "q": "ローカルで動きますか？それとも API キーが必要ですか？",
+        "a": "どちらも可能です。ローカルモデルはインストール後にお使いのコンピューターで動作し、クラウドサービスはあなた自身の API キーを使います。キーはシステムが暗号化し、インターフェースには渡されません。"
+      },
+      "2": {
+        "q": "対応 OS は？",
+        "a": "Apple Silicon と Intel の macOS、Windows x64、そして AppImage または Debian・Ubuntu 向け .deb パッケージの Linux です。"
+      },
+      "3": {
+        "q": "商用の仕事に使えますか？",
+        "a": "インストールしたアプリは、利用規約に従い、商用を含む個人・業務の目的で使えます。再配布はできません。ソースコードは PolyForm Noncommercial 1.0.0 ライセンスで、商用での再利用は認められていません。"
+      },
+      "4": {
+        "q": "どのファイル形式を使いますか？",
+        "a": "ほかのソフトでも読めるオープンな形式です。画像は OpenRaster、編集は OpenTimelineIO、3D は glTF、マテリアルは MaterialX。動画は .mp4、音声は .wav で書き出します。"
+      },
+      "5": {
+        "q": "対応言語は？",
+        "a": "アプリとこのサイトはどちらも15言語に対応しています。アプリはシステムの言語に従い、設定から変更できます。"
+      }
+    }
+  },
   "foot": {
     "groups": {
       "0": "AI Desktop Studio",
       "1": "ワークショップ",
       "2": "リソース",
-      "3": "連絡先"
+      "3": "連絡先",
+      "4": "同じ作者の作品"
     },
-    "about": "マルチモーダルなデスクトップアプリ。ひとりで開発しています。Electron、React、TypeScript。",
+    "about": "デスクトップ向けのAIクリエイションスタジオ。Alban Pasquelin がひとりで開発しています。Electron、React、TypeScript。",
     "resources": {
       "0": "ダウンロード",
       "1": "ライセンス"
@@ -373,7 +403,10 @@
     "docsLink": "ドキュメント",
     "changelog": "変更履歴",
     "docsFr": "ドキュメント 🇫🇷",
-    "docsEn": "ドキュメント 🇬🇧"
+    "docsEn": "ドキュメント 🇬🇧",
+    "trillion": "Trillion3D、WebGPU 3D エンジン",
+    "authorHref": "https://www.pasquelin.com/en/",
+    "trillionHref": "https://www.trillion3d.com/ja/"
   },
   "status": {
     "project": "プロジェクト",
@@ -457,5 +490,10 @@
     "navShort": "AI",
     "discoverScenario": "詳しく見る： Scenario",
     "discoverTripo": "詳しく見る： Tripo"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "text": "このアドレスの先には何もありません。AI Desktop Studio のトップページへはワンクリックで戻れます。",
+    "back": "トップページへ戻る"
   }
 }
