@@ -15,20 +15,16 @@
 {{alternates}}
 
 <!-- Le SVG est l'icône de l'application elle-même ; le PNG aplati sert iOS, qui masque les coins
-     lui-même et peint le sien derrière une image transparente. -->
+     lui-même et peint le sien derrière une image transparente. L'ICO sert les navigateurs et les
+     moteurs qui ne demandent que `/favicon.ico`. -->
 
+<link rel="icon" href="{{root}}favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="{{root}}assets/images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{root}}assets/images/apple-touch-icon.png">
+<link rel="manifest" href="{{root}}manifest.webmanifest">
 
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.aidesktopstudio.com/">
-<meta property="og:locale" content="{{ogLocale}}">
-{{localeAlternates}}
-<meta property="og:title" content="{{head.ogTitle}}">
-<meta property="og:description" content="{{head.ogDescription}}">
-<!-- Absolue, et non relative : les robots d'aperçu ne résolvent pas les chemins relatifs. -->
-<meta property="og:image" content="https://www.aidesktopstudio.com/assets/images/accueil.webp">
-<meta name="twitter:card" content="summary_large_image">
+<!-- Robots, Open Graph et Twitter : rendus par `site/build.mjs`, avec l'adresse de CETTE langue. -->
+{{seo}}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,20 +126,22 @@
        ================================================================ -->
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow" data-fx data-rise="16" data-delay="60">{{hero.eyebrow}}</p>
-      <!-- `dir="ltr"` on the two-word line, and there only: in an RTL page the runs of a latin
-           name swap, and the heading read "Desktop AI". The block keeps the page's alignment. -->
+      <!-- Rien n'est masqué dans le héros : c'est ce que la page peint en premier, et le cacher jusqu'au
+           démarrage du moteur retardait son affichage de toute la durée du chargement (LCP ≈ 38 s
+           mesurés sur mobile, 17/12). La ligne qui dit ce qu'est le produit est DANS le titre.
+           `dir="ltr"` sur la ligne de deux mots, et là seulement : dans une page RTL les deux mots
+           latins s'inversaient et le titre se lisait « Desktop AI ». -->
       <h1>
-        <span class="l1" dir="ltr" data-fx data-split data-delay="140">AI Desktop</span>
-        <span class="l2" data-fx data-split data-delay="240">Studio</span>
+        <span class="eyebrow is-in">{{hero.eyebrow}}</span>
+        <span class="l1" dir="ltr">AI Desktop</span>
+        <span class="l2">Studio</span>
       </h1>
-      <p class="lede" data-fx data-rise="22" data-delay="520">{{hero.lede}}</p>
-      <div class="hero-actions" data-fx data-rise="20" data-delay="620">
+      <p class="lede">{{hero.lede}}</p>
+      <div class="hero-actions">
         <a class="btn btn--fill" href="#telecharger">{{nav.download}}</a>
         <a class="btn" href="#image">{{hero.browse}}</a>
-        
       </div>
-      <p class="hero-meta" data-fx data-rise="16" data-delay="720">
+      <p class="hero-meta">
         <span>{{hero.meta.stack}}</span>
         <span>{{hero.meta.platforms}}</span>
         <span>{{hero.meta.languages}}</span>
@@ -170,6 +168,8 @@
       <div class="stage__pin wrap">
         <div class="stage__frame frame frame--glow">
           <img src="{{root}}assets/images/accueil.webp" width="1800" height="1129"
+               srcset="{{root}}assets/images/accueil-800.webp 800w, {{root}}assets/images/accueil-1200.webp 1200w, {{root}}assets/images/accueil.webp 1800w"
+               sizes="(max-width: 1320px) 100vw, 1320px"
                alt="{{home.alt}}" loading="eager">
         </div>
       </div>
@@ -292,6 +292,23 @@
     </div>
   </section>
 
+  <!-- ================================================================
+       QUESTIONS — une ligne par entrée de `faq.items`, la liste même dont
+       site/build.mjs tire le JSON-LD FAQPage : ajouter une question = l'écrire
+       dans les dictionnaires, nulle part ailleurs.
+       ================================================================ -->
+  <section class="panel" id="faq">
+    <div class="wrap">
+      <div class="panel__head">
+        <p class="eyebrow" data-fx data-rise="16">{{faq.eyebrow}}</p>
+        <h2 data-fx data-split data-delay="80">{{faq.title}}</h2>
+      </div>
+      <dl class="faq" data-stagger="60" data-stagger-rise="18">
+        {{#each faq.items}}<div class="faq__item"><dt>{{.q}}</dt><dd>{{.a}}</dd></div>
+        {{/each}}</dl>
+    </div>
+  </section>
+
 </main>
 
 <!-- ===================================================================
@@ -332,6 +349,13 @@
         <ul>
           <li><a href="https://www.linkedin.com/in/alban-pasquelin/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/pasquelin" target="_blank" rel="noopener">@pasquelin</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{{foot.groups.4}}</h4>
+        <ul>
+          <li><a href="{{foot.authorHref}}" rel="author">Alban Pasquelin</a></li>
+          <li><a href="{{foot.trillionHref}}">{{foot.trillion}}</a></li>
         </ul>
       </div>
     </div>

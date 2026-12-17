@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+  Page d'erreur, rendue par `site/build.mjs` une fois par langue (`/404.html`, `/<langue>/404.html`).
+  Le serveur la renvoie pour une adresse quelconque : `{{root}}` y vaut la racine ABSOLUE du site,
+  jamais un chemin relatif qui ne marcherait qu'à une profondeur donnée.
+-->
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{notFound.title}} — AI Desktop Studio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0D0F">
+<link rel="icon" href="{{root}}favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{root}}assets/images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all';this.onload=null" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap"></noscript>
+<link rel="stylesheet" href="{{root}}assets/css/style.css">
+<style>
+  .lost { min-height: 100svh; display: grid; place-items: center; text-align: center; padding-block: 64px; }
+  .lost img { margin: 0 auto 28px; }
+  .lost h1 { font-size: clamp(2.2rem, 7vw, 4rem); }
+  .lost .eyebrow { justify-content: center; }
+  .lost .lede { margin-inline: auto; }
+  .lost .btn { margin-top: 32px; }
+</style>
+</head>
+<body>
+<main class="lost">
+  <div class="wrap">
+    <img src="{{root}}assets/images/icon.svg" alt="" width="56" height="56">
+    <p class="eyebrow">404</p>
+    <h1>{{notFound.title}}</h1>
+    <p class="lede">{{notFound.text}}</p>
+    <a class="btn btn--fill" href="{{home}}">{{notFound.back}}</a>
+  </div>
+</main>
+</body>
+</html>

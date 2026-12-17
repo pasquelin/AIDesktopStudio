@@ -81,8 +81,8 @@ straight away and puts a green **In use** badge on the row.
 you make will land inside it.
 
 **3. Choose a workspace.**
-At the top of the window, six tabs: **Image**, **Video**, **3D**, **Audio**, **Materials**,
-**Skyboxes**. Click **Image**.
+At the top of the window, seven tabs: **Image**, **Video**, **Modelling**, **Code**, **Audio**,
+**Materials**, **Skyboxes**. Click **Image**.
 
 **4. Choose a model.**
 On the left, the **Models** panel shows the catalogue. Click a thumbnail you like. The chosen
@@ -103,8 +103,8 @@ When the job reaches "Done", the image arrives in your account's **Library** —
 and on your disk, in the `Images/` folder. Click it: the **Inspector**, on the right, shows
 its model, its prompt and its seed, and can open the folder holding it.
 
-That is all. The rest of the manual details each of these seven steps, and the five other
-workspaces.
+That is all. The rest of the manual details each of these seven steps, and five of the six
+other workspaces; Code has no chapter yet.
 
 ---
 
