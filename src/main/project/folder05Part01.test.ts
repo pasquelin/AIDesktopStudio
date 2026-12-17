@@ -65,15 +65,29 @@ describe('following the project folder', () => {
     watches.push(watchProjectFolder(root, announce))
 
     /**
-     * The folder was made moments ago and its own creation is still in flight. Drained and
-     * forgotten here, because otherwise an announcement `project()` caused would answer for one
-     * this case never made: starved of its two writes, the case still passed 8 runs out of 10.
-     *
-     * 500 ms is measured, not the debounce plus a margin. What bounds it is the LAST leftover
-     * arriving, plus the debounce it arms: leftovers land at 3–52 ms, so the cliff sits near
-     * 352 ms. Starved, 200 ms still passed 4 times in 6; 350 ms, 500 ms and 1500 ms passed none.
+     * The platform's stream goes live some time after `watch` returns, and a write made before
+     * then is never reported. On a machine loaded by other builds (load average near 50) that
+     * took longer than any fixed wait, and the two writes below fell into the gap: the case
+     * failed in every full run while passing alone. So a probe is written until it is heard.
      */
-    await new Promise(done => setTimeout(done, 500))
+    await vi.waitFor(
+      async () => {
+        await writeFile(join(root, 'probe.txt'), String(Date.now()))
+        expect(announce).toHaveBeenCalled()
+      },
+      { timeout: 20_000, interval: 400 },
+    )
+
+    /**
+     * Then drained and forgotten — the probe's and the folder's own creation's leftovers —
+     * because otherwise an announcement this case never made would answer for its two writes.
+     * Quiet means 500 ms with no new announcement: leftovers land at 3–52 ms, and each arms the
+     * 300 ms debounce, so the last one is heard near 352 ms.
+     */
+    for (let heard = -1; heard !== announce.mock.calls.length;) {
+      heard = announce.mock.calls.length
+      await new Promise(done => setTimeout(done, 500))
+    }
     announce.mockClear()
 
     await writeFile(join(root, 'one.txt'), '')
