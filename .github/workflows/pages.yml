@@ -29,6 +29,8 @@ on:
       - 'vendor/site-runtime/**'
       - 'scripts/**'
       - 'repo.config.json'
+      - 'llms.txt'
+      - 'llms-full.txt'
       - 'package.json'
       - '.github/workflows/pages.yml'
   # Les mêmes chemins en pull request : on bâtit sans déployer, pour qu'une vitrine
@@ -39,6 +41,8 @@ on:
       - 'vendor/site-runtime/**'
       - 'scripts/**'
       - 'repo.config.json'
+      - 'llms.txt'
+      - 'llms-full.txt'
       - 'package.json'
       - '.github/workflows/pages.yml'
   release:
