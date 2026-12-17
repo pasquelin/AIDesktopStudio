@@ -8,10 +8,9 @@
     "ogLocale": "en_US"
   },
   "head": {
-    "title": "AI Desktop Studio — Imagine. Generate. Create.",
-    "description": "Multimodal desktop application: image, video, 3D, audio, textures and skyboxes in a dockable panel interface. Offline dictation and control through an MCP server.",
-    "ogTitle": "AI Desktop Studio — Imagine. Generate. Create.",
-    "ogDescription": "Six generation workshops in a single window. Electron, React 19, TypeScript. macOS, Windows, Linux."
+    "title": "AI Desktop Studio — AI image, video and 3D generator app",
+    "description": "Desktop app to generate and edit AI images, video, 3D models, audio and materials in one project, with local models or your own API keys. macOS, Windows, Linux.",
+    "ogImageAlt": "The 3D workspace of AI Desktop Studio: a rigged robot character in the viewport, the asset library on the left and the inspector on the right."
   },
   "nav": {
     "skip": "Skip to content",
@@ -31,7 +30,7 @@
     "workshopsLabel": "Workshops"
   },
   "hero": {
-    "eyebrow": "Imagine. Generate. Create.",
+    "eyebrow": "AI image, video and 3D generator for desktop",
     "lede": "From images to sound, video to 3D. Generate and refine your creations in one project.",
     "browse": "Explore the studio",
     "meta": {
@@ -357,14 +356,45 @@
     "unavailable": "Not published for this version",
     "available": "Download · {size}"
   },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "Frequently asked questions.",
+    "items": {
+      "0": {
+        "q": "Is AI Desktop Studio free?",
+        "a": "Yes, downloading and installing the application is free. Cloud generations are billed by the service you connect, on your own account."
+      },
+      "1": {
+        "q": "Does it run locally, or do I need API keys?",
+        "a": "Both work. Local models run on your computer once installed; cloud services use your own API keys, encrypted by your operating system and never handed to the interface."
+      },
+      "2": {
+        "q": "Which systems does it run on?",
+        "a": "macOS on Apple Silicon and Intel, Windows x64, and Linux as an AppImage or a .deb package for Debian and Ubuntu."
+      },
+      "3": {
+        "q": "Can I use it for commercial work?",
+        "a": "The installed application may be used for personal or professional purposes, including commercial ones, under its terms of use; it may not be redistributed. The source code is under the PolyForm Noncommercial 1.0.0 licence, which does not allow commercial reuse."
+      },
+      "4": {
+        "q": "Which file formats does it use?",
+        "a": "Open formats that other software reads: OpenRaster for images, OpenTimelineIO for edits, glTF for 3D and MaterialX for materials. Video exports to .mp4 and audio to .wav."
+      },
+      "5": {
+        "q": "Which languages is it available in?",
+        "a": "The application and this site are both available in fifteen languages; the application follows your system language, and you can change it in its settings."
+      }
+    }
+  },
   "foot": {
     "groups": {
       "0": "AI Desktop Studio",
       "1": "Workshops",
       "2": "Resources",
-      "3": "Contact"
+      "3": "Contact",
+      "4": "Also by the author"
     },
-    "about": "Multimodal desktop application, built solo. Electron, React, TypeScript.",
+    "about": "Desktop AI creation studio, developed solo by Alban Pasquelin. Electron, React, TypeScript.",
     "resources": {
       "0": "Download",
       "1": "Licence"
@@ -373,7 +403,10 @@
     "docsLink": "Documentation",
     "changelog": "Changelog",
     "docsFr": "Docs 🇫🇷",
-    "docsEn": "Docs 🇬🇧"
+    "docsEn": "Docs 🇬🇧",
+    "trillion": "Trillion3D, WebGPU 3D engine",
+    "authorHref": "https://www.pasquelin.com/en/",
+    "trillionHref": "https://www.trillion3d.com/"
   },
   "status": {
     "project": "project",
@@ -457,5 +490,10 @@
     "navShort": "AI",
     "discoverScenario": "Explore Scenario",
     "discoverTripo": "Explore Tripo"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address leads nowhere. The AI Desktop Studio home page is one click away.",
+    "back": "Back to home"
   }
 }

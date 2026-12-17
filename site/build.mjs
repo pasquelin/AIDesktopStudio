@@ -21,7 +21,9 @@
  */
 import { readFile, readdir, writeFile, mkdir, cp } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { dirname, join, posix, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -84,26 +86,322 @@ for (const locale of locales) {
    remplacement, donc un partiel passé comme VALEUR publiait ses marqueurs en clair — 141 par page,
    121 distincts, dans les 15 langues (04/09). La forme fonction neutralise les `$&` du HTML injecté. */
 const PARTIALS = join(HERE, 'partials')
-let template = await readFile(join(HERE, 'template.html'), 'utf8')
+const partials = []
 for (const file of existsSync(PARTIALS) ? await readdir(PARTIALS) : []) {
   if (!file.endsWith('.html')) continue
-  const partial = await readFile(join(PARTIALS, file), 'utf8')
-  template = template.replaceAll(`{{${file.slice(0, -'.html'.length)}}}`, () => partial)
+  partials.push([`{{${file.slice(0, -'.html'.length)}}}`, await readFile(join(PARTIALS, file), 'utf8')])
 }
+const inline = (source) => partials.reduce((html, [marker, partial]) => html.replaceAll(marker, () => partial), source)
+const template = inline(await readFile(join(HERE, 'template.html'), 'utf8'))
 const { version } = JSON.parse(await readFile(join(ROOT, 'package.json'), 'utf8'))
 
 /** Chemin public d'une langue, relatif à la racine du site. */
 const pathOf = (lang) => (lang === DEFAULT_LANG ? '' : `${lang}/`)
+/* Racine publiée en chemin ABSOLU (`/` en production) : la page 404 est servie à n'importe
+   quelle adresse, ses liens ne peuvent donc pas être relatifs. */
+const BASE = new URL(site).pathname
 
+/* La version annoncée aux moteurs est celle qu'on TÉLÉCHARGE : le manifeste écrit par la chaîne
+   de publication s'il existe, sinon celle du dépôt. */
+let softwareVersion = version
+if (config.releaseManifest && existsSync(join(HERE, config.releaseManifest))) {
+  const { tag } = JSON.parse(await readFile(join(HERE, config.releaseManifest), 'utf8'))
+  if (tag) softwareVersion = String(tag).replace(/^v/, '')
+}
+
+/* Date du dernier changement RÉEL d'une langue, d'après git : son dictionnaire, ou ce qui est
+   commun à toutes (gabarit, partiels, assets). La date du build mentirait — chaque déploiement
+   rajeunirait toutes les pages. Sans historique (archive, clone superficiel), aujourd'hui. */
+const today = new Date().toISOString().slice(0, 10)
+const gitLog = (...args) => {
+  try {
+    return execFileSync('git', ['log', ...args], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 64 * 1024 * 1024, // tout l'historique des dictionnaires, pas 1 Mo
+    })
+  } catch {
+    return ''
+  }
+}
+const SITE_DIR = relative(ROOT, HERE)
+const sharedDate = gitLog('-1', '--format=%cs', '--', SITE_DIR, `:(exclude)${SITE_DIR}/i18n`).trim() || null
+/* Un seul `git log` pour tous les dictionnaires, du plus récent au plus ancien : la première date
+   vue pour un fichier est la sienne. Un appel par langue coûtait 0,36 s sur 1,1 s de build. */
+const dictionaryDates = new Map()
+let commitDate = null
+for (const line of gitLog('--format=@%cs', '--name-only', '--', `${SITE_DIR}/i18n`).split('\n')) {
+  if (line.startsWith('@')) commitDate = line.slice(1)
+  else if (line && !dictionaryDates.has(posix.basename(line))) dictionaryDates.set(posix.basename(line), commitDate)
+}
+const modifiedOn = new Map(
+  locales.map((l) => {
+    const dates = [sharedDate, dictionaryDates.get(`${l.meta.lang}.json`)].filter(Boolean).sort()
+    return [l.meta.lang, dates.at(-1) ?? today]
+  }),
+)
+
+/** Texte d'un fragment de dictionnaire, sans balises ni entités : ce que lit un moteur dans le JSON-LD. */
+const plain = (html) =>
+  String(html)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/[ \t\r\n]+/g, ' ')
+    .trim()
+/** Les valeurs portent déjà leurs entités (`&amp;`) : on n'échappe que le guillemet qui fermerait l'attribut. */
+const quoted = (value) => String(value).replace(/"/g, '&quot;')
+
+/* L'auteur figure UNE fois dans le graphe, désigné ailleurs par son @id — le même que sur son
+   site personnel, pour que les moteurs relient les deux. Sans `person` en config, son nom seul. */
+const person = repo.person ? { '@type': 'Person', ...repo.person } : { '@type': 'Person', name: repo.author }
+const personRef = person['@id'] ? { '@id': person['@id'] } : person
+/* Les champs de la fiche qui désignent un fichier du site s'écrivent relatifs dans la config et
+   partent absolus : un moteur ne résout pas un chemin relatif. */
+const schema = { ...config.schema }
+for (const field of ['screenshot', 'image']) {
+  if (typeof schema[field] === 'string') schema[field] = new URL(schema[field], site).href
+}
+const ogImage = config.ogImage && { ...config.ogImage, url: new URL(config.ogImage.path, site).href }
+const WEBSITE_ID = `${site}#website`
+const APP_ID = `${site}#app`
+const REPOSITORY = `https://github.com/${repo.repo}`
+/* Chaque type a ses propres noms pour le dépôt et la version : `codeRepository` et `version` pour du
+   code source (map3D, panels), `softwareVersion` pour une application, dont le dépôt est un autre
+   visage du même produit (`sameAs`). Un nom pris à l'autre type est ignoré des moteurs. */
+const typed =
+  config.schemaType === 'SoftwareSourceCode'
+    ? { codeRepository: REPOSITORY, version: softwareVersion }
+    : { softwareVersion, sameAs: [REPOSITORY] }
+
+/* Données structurées : ce qui dit à un moteur à quoi il a affaire — une bibliothèque, une
+   application — et pas à une page quelconque. Un seul graphe relie le site, la page dans sa
+   langue, le produit et son auteur. Une FAQ du dictionnaire (`faq.items.<n>.q|a`) en fait aussi
+   une FAQPage : les réponses visibles et les réponses déclarées sont le même texte. */
+function structuredData(locale, url) {
+  const { lang } = locale.meta
+  const faq = Object.values(locale.faq?.items ?? {}).map(({ q, a }) => ({
+    '@type': 'Question',
+    name: plain(q),
+    acceptedAnswer: { '@type': 'Answer', text: plain(a) },
+  }))
+  const page = {
+    '@type': faq.length ? ['WebPage', 'FAQPage'] : 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: plain(locale.head.title),
+    description: plain(locale.head.description),
+    inLanguage: lang,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': APP_ID },
+    dateModified: modifiedOn.get(lang),
+    ...(ogImage && { primaryImageOfPage: { '@type': 'ImageObject', url: ogImage.url, width: ogImage.width, height: ogImage.height } }),
+    ...(faq.length && { mainEntity: faq }),
+  }
+  const app = {
+    '@type': config.schemaType,
+    '@id': APP_ID,
+    name: repo.name,
+    description: plain(locale.head.description),
+    url,
+    ...typed,
+    license: repo.license,
+    author: personRef,
+    copyrightHolder: personRef,
+    ...schema,
+  }
+  const website = {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: site,
+    name: repo.name,
+    inLanguage: locales.map((l) => l.meta.lang),
+    publisher: personRef,
+  }
+  // `<` échappé : une chaîne `</script>` dans un texte fermerait le bloc avant la fin du JSON.
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [website, page, app, person] }).replace(/</g, '\\u003c')
+}
+
+/* Aperçus de partage et consignes aux robots : générés ici plutôt qu'écrits dans le gabarit,
+   parce que l'adresse, la locale et l'image changent avec la page et qu'une valeur en dur
+   (og:url à la racine pour les quinze langues) ne se voit qu'une fois partagée. */
+function seoHead(locale, url, ogAlternates) {
+  const { head, meta } = locale
+  const title = quoted(head.ogTitle ?? head.title)
+  const description = quoted(head.ogDescription ?? head.description)
+  const alt = head.ogImageAlt ? quoted(head.ogImageAlt) : null
+  return [
+    '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />',
+    '<meta property="og:type" content="website" />',
+    `<meta property="og:site_name" content="${quoted(repo.name)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:locale" content="${meta.ogLocale}" />`,
+    ...ogAlternates,
+    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:description" content="${description}" />`,
+    ...(ogImage
+      ? [
+          `<meta property="og:image" content="${ogImage.url}" />`,
+          `<meta property="og:image:type" content="${ogImage.type}" />`,
+          `<meta property="og:image:width" content="${ogImage.width}" />`,
+          `<meta property="og:image:height" content="${ogImage.height}" />`,
+          ...(alt ? [`<meta property="og:image:alt" content="${alt}" />`] : []),
+        ]
+      : []),
+    `<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}" />`,
+    `<meta name="twitter:title" content="${title}" />`,
+    `<meta name="twitter:description" content="${description}" />`,
+    ...(ogImage ? [`<meta name="twitter:image" content="${ogImage.url}" />`] : []),
+    ...(ogImage && alt ? [`<meta name="twitter:image:alt" content="${alt}" />`] : []),
+  ].join('\n')
+}
+
+/* `{{#each faq.items}}…{{.q}}…{{/each}}` répète son corps pour chaque entrée du dictionnaire, dans
+   l'ordre des clés : `{{.q}}` y devient `{{faq.items.<clé>.q}}`, rempli ensuite comme toute valeur.
+   Une liste visible tirée des mêmes données que le JSON-LD ne peut pas en diverger. */
+const EACH = /\{\{#each ([\w.]+)\}\}([\s\S]*?)\{\{\/each\}\}/g
+function render(source, values, locale) {
+  const missing = []
+  const expanded = source.replace(EACH, (_, path, body) => {
+    const list = lookup(locale, path)
+    if (!list || typeof list !== 'object') {
+      missing.push(path)
+      return ''
+    }
+    return Object.keys(list)
+      .map((key) => body.replace(/\{\{\.([\w.]+)\}\}/g, (__, field) => `{{${path}.${key}.${field}}}`))
+      .join('')
+  })
+  const html = expanded.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
+    const value = values[key] ?? lookup(locale, key)
+    if (value === undefined) missing.push(key)
+    // Les valeurs portent du balisage volontaire (<code>, <a>, <br />) : c'est notre
+    // propre contenu, jamais une saisie extérieure.
+    return value ?? ''
+  })
+  if (missing.length) {
+    throw new Error(`Clés absentes du dictionnaire « ${locale.meta.lang} » : ${[...new Set(missing)].join(', ')}`)
+  }
+  return html
+}
+
+/* Les fichiers sont copiés AVANT le rendu des pages : l'empreinte d'une feuille ou d'un script
+   se lit sur ce qui est publié. */
+for (const asset of config.copy ?? []) {
+  await cp(join(HERE, asset), join(out, asset), { recursive: true })
+}
+/* Ce qui vit à la racine du DÉPÔT et doit être servi à la racine du SITE : `llms.txt` et sa
+   version longue, que les assistants IA cherchent à cette adresse et nulle part ailleurs. */
+for (const file of config.fromRoot ?? []) {
+  await cp(join(ROOT, file), join(out, file))
+}
+/* Les démos compilées entrent dans le site publié, sous le chemin qu'annoncent les liens
+   de la vitrine. Chacune est bâtie par son propre bundler (`pnpm build:example`) : ce qui
+   est décrit ici est seulement où sa sortie atterrit. Une démo non bâtie est signalée et
+   non fatale — la vitrine se relit sans elle. */
+for (const { from, to } of config.examples ?? []) {
+  if (!existsSync(join(ROOT, from))) {
+    console.warn(`  ⚠ ${from} absent — démo non compilée (\`pnpm build:example\`)`)
+    continue
+  }
+  await mkdir(join(out, to), { recursive: true })
+  await cp(join(ROOT, from), join(out, to), { recursive: true })
+  console.log(`  ${to}/ — démo`)
+}
+
+/* Empreinte des feuilles et des scripts. Le serveur les garde un an (`immutable`) : sans elle, un
+   visiteur revenu après un déploiement lit le nouveau HTML avec l'ancien style.css. Elle descend
+   dans les `import` relatifs des modules publiés — sinon scene.js changerait d'adresse et pas
+   mascot.js qu'il importe, resté en cache — donc l'empreinte d'un module couvre ses dépendances. */
+const SCRIPT = /\.m?js$/
+const IMPORT = /(\bfrom\s*|\bimport\s*\(?\s*)(['"])(\.\.?\/[^'"?#]+\.m?js)\2/g
+const fingerprints = new Map()
+async function fingerprint(file) {
+  if (fingerprints.has(file)) return fingerprints.get(file)
+  fingerprints.set(file, null) // un cycle d'imports s'arrête ici au lieu de boucler
+  let content = await readFile(file)
+  if (SCRIPT.test(file)) {
+    const source = content.toString('utf8')
+    const versions = new Map()
+    for (const [, , , path] of source.matchAll(IMPORT)) {
+      const target = join(dirname(file), path)
+      const hash = existsSync(target) ? await fingerprint(target) : null
+      if (hash) versions.set(path, hash)
+    }
+    const rewritten = source.replace(IMPORT, (whole, before, quote, path) =>
+      versions.has(path) ? `${before}${quote}${path}?v=${versions.get(path)}${quote}` : whole,
+    )
+    if (rewritten !== source) {
+      await writeFile(file, rewritten)
+      content = Buffer.from(rewritten)
+    }
+  }
+  const hash = createHash('sha256').update(content).digest('hex').slice(0, 10)
+  fingerprints.set(file, hash)
+  return hash
+}
+/** Les modules d'un dossier, chemins relatifs en `/`, pour les préfixes d'une importmap. */
+async function modulesIn(folder) {
+  const entries = await readdir(folder, { recursive: true, withFileTypes: true })
+  return entries
+    .filter((entry) => entry.isFile() && SCRIPT.test(entry.name))
+    .map((entry) => relative(folder, join(entry.parentPath, entry.name)).split(/[\\/]/).join('/'))
+    .sort()
+}
+
+/* L'importmap porte aussi des modules publiés (three.module.js et ses addons) : même cache d'un an,
+   même empreinte. Une entrée-fichier la reçoit directement. Un préfixe (`three/addons/`) ne peut
+   pas porter d'empreinte : chacun de ses modules reçoit sa propre entrée, que le navigateur
+   préfère au préfixe, lequel reste en repli pour le reste. */
+const IMPORTMAP = /(<script type="importmap">)([\s\S]*?)(<\/script>)/g
+async function versionedImportMap(json, fileOf) {
+  const map = JSON.parse(json)
+  const imports = { ...map.imports }
+  for (const [specifier, target] of Object.entries(map.imports ?? {})) {
+    if (/^[a-z]+:|^\/\/|[?#]/i.test(target)) continue
+    const file = fileOf(target)
+    if (!existsSync(file)) continue
+    if (!target.endsWith('/')) {
+      if (SCRIPT.test(target)) imports[specifier] = `${target}?v=${await fingerprint(file)}`
+      continue
+    }
+    for (const module of await modulesIn(file)) {
+      imports[`${specifier}${module}`] ??= `${target}${module}?v=${await fingerprint(join(file, module))}`
+    }
+  }
+  return JSON.stringify({ ...map, imports })
+}
+
+/** Ajoute `?v=<empreinte>` aux feuilles et scripts LOCAUX d'une page écrite dans `out/<dir>`. */
+const REF = /(\s(?:href|src)=")([^"?#:]+\.(?:css|m?js))"/g
+async function versioned(html, dir) {
+  const fileOf = (path) => (path.startsWith('/') ? join(out, posix.relative(BASE, path)) : join(out, dir, path))
+  const maps = new Map()
+  for (const [, , json] of html.matchAll(IMPORTMAP)) maps.set(json, await versionedImportMap(json, fileOf))
+  const versions = new Map()
+  for (const [, , path] of html.matchAll(REF)) {
+    if (existsSync(fileOf(path))) versions.set(path, await fingerprint(fileOf(path)))
+  }
+  return html
+    .replace(IMPORTMAP, (_, open, json, close) => `${open}\n${maps.get(json)}\n${close}`)
+    .replace(REF, (whole, before, path) => (versions.get(path) ? `${before}${path}?v=${versions.get(path)}"` : whole))
+}
+
+const notFound = config.notFound && inline(await readFile(join(HERE, config.notFound), 'utf8'))
 for (const locale of locales) {
   const { lang } = locale.meta
   const dir = pathOf(lang)
+  const url = `${site}${dir}`
 
   // Les autres langues déclarées aux moteurs de recherche, plus le repli x-default.
   const alternates = [
     ...locales.map((l) => `<link rel="alternate" hreflang="${l.meta.lang}" href="${site}${pathOf(l.meta.lang)}" />`),
     `<link rel="alternate" hreflang="x-default" href="${site}" />`,
-    `<link rel="canonical" href="${site}${dir}" />`,
+    `<link rel="canonical" href="${url}" />`,
   ].join('\n    ')
 
   // Les liens du sélecteur restent RELATIFS là où les hreflang sont absolus : ils
@@ -131,27 +429,9 @@ for (const locale of locales) {
       .join('') +
     '</ul></details>'
 
-  // Données structurées : c'est ce qui permet à un moteur de comprendre à quoi il a
-  // affaire — une bibliothèque, une application — et pas à une page quelconque. Le
-  // type et les champs propres au dépôt viennent de `site.config.json`.
-  const jsonld = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': config.schemaType,
-    name: repo.name,
-    description: locale.head.description,
-    inLanguage: lang,
-    url: `${site}${dir}`,
-    codeRepository: `https://github.com/${repo.repo}`,
-    license: repo.license,
-    version,
-    author: { '@type': 'Person', name: repo.author },
-    ...config.schema,
-  })
-
-  const localeAlternates = locales
+  const ogAlternates = locales
     .filter((l) => l.meta.lang !== lang)
     .map((l) => `<meta property="og:locale:alternate" content="${l.meta.ogLocale}" />`)
-    .join('\n    ')
 
   const values = {
     lang,
@@ -161,43 +441,28 @@ for (const locale of locales) {
     root,
     version,
     alternates,
+    seo: seoHead(locale, url, ogAlternates),
     langSwitch,
-    jsonld,
+    jsonld: structuredData(locale, url),
     ogLocale: locale.meta.ogLocale,
-    localeAlternates,
+    // Gabarits qui écrivent encore leurs balises og eux-mêmes (map3D, panels).
+    localeAlternates: ogAlternates.join('\n    '),
   }
-
-  const missing = []
-  const html = template.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
-    const value = values[key] ?? lookup(locale, key)
-    if (value === undefined) missing.push(key)
-    // Les valeurs portent du balisage volontaire (<code>, <a>, <br />) : c'est notre
-    // propre contenu, jamais une saisie extérieure.
-    return value ?? ''
-  })
-  if (missing.length) throw new Error(`Clés absentes du dictionnaire « ${lang} » : ${[...new Set(missing)].join(', ')}`)
 
   await mkdir(join(out, dir), { recursive: true })
-  await writeFile(join(out, dir, 'index.html'), html)
+  await writeFile(join(out, dir, 'index.html'), await versioned(render(template, values, locale), dir))
   console.log(`  ${dir || './'}index.html — ${locale.meta.name}`)
+
+  /* La page d'erreur, une par langue, à côté de l'accueil de la langue. Ses liens partent de la
+     racine absolue : le serveur la renvoie pour une adresse quelconque, à n'importe quelle
+     profondeur. Brancher `/<langue>/404.html` sur les adresses de la langue est l'affaire du
+     serveur, pas du dépôt. */
+  if (notFound) {
+    const html = render(notFound, { ...values, root: BASE, home: `${BASE}${dir}` }, locale)
+    await writeFile(join(out, dir, '404.html'), await versioned(html, dir))
+  }
 }
 
-for (const asset of config.copy ?? []) {
-  await cp(join(HERE, asset), join(out, asset), { recursive: true })
-}
-/* Les démos compilées entrent dans le site publié, sous le chemin qu'annoncent les liens
-   de la vitrine. Chacune est bâtie par son propre bundler (`pnpm build:example`) : ce qui
-   est décrit ici est seulement où sa sortie atterrit. Une démo non bâtie est signalée et
-   non fatale — la vitrine se relit sans elle. */
-for (const { from, to } of config.examples ?? []) {
-  if (!existsSync(join(ROOT, from))) {
-    console.warn(`  ⚠ ${from} absent — démo non compilée (\`pnpm build:example\`)`)
-    continue
-  }
-  await mkdir(join(out, to), { recursive: true })
-  await cp(join(ROOT, from), join(out, to), { recursive: true })
-  console.log(`  ${to}/ — démo`)
-}
 // Ce qui est produit ailleurs — un décor bundlé, une démo, un manifeste écrit par la
 // chaîne de publication — n'est pas versionné : sans lui la page s'affiche très bien, en
 // moins riche. Le log le dit, plutôt que de laisser chercher un 404 dans la console. Le
@@ -211,19 +476,33 @@ for (const optional of config.optional ?? []) {
 // Sans ce fichier, Pages passe la sortie dans Jekyll et ignore tout nom en `_`.
 await writeFile(join(out, '.nojekyll'), '')
 
+/* Chaque adresse porte sa date de dernier changement et la liste complète de ses versions, repli
+   x-default compris : le sitemap redit ce que disent les <link hreflang> de chaque page. */
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
   locales
     .map((l) => {
-      const liens = locales
-        .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.meta.lang}" href="${site}${pathOf(a.meta.lang)}"/>`)
-        .join('\n')
-      return `  <url>\n    <loc>${site}${pathOf(l.meta.lang)}</loc>\n${liens}\n  </url>`
+      const liens = [
+        ...locales.map(
+          (a) => `    <xhtml:link rel="alternate" hreflang="${a.meta.lang}" href="${site}${pathOf(a.meta.lang)}"/>`,
+        ),
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${site}"/>`,
+      ].join('\n')
+      return (
+        `  <url>\n    <loc>${site}${pathOf(l.meta.lang)}</loc>\n` +
+        `    <lastmod>${modifiedOn.get(l.meta.lang)}</lastmod>\n${liens}\n  </url>`
+      )
     })
     .join('\n') +
   '\n</urlset>\n'
 await writeFile(join(out, 'sitemap.xml'), sitemap)
-await writeFile(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`)
+
+/* `llms.txt` n'a pas de directive robots : ce qui est servi depuis la racine du dépôt est signalé
+   en commentaire, que les robots ignorent et qu'un lecteur — humain ou assistant — trouve en
+   ouvrant le fichier. */
+const robots = ['User-agent: *', 'Allow: /', '', `Sitemap: ${site}sitemap.xml`]
+for (const file of config.fromRoot ?? []) robots.push(`# ${file}: ${site}${file}`)
+await writeFile(join(out, 'robots.txt'), robots.join('\n') + '\n')
 
 console.log(`Vitrine rendue dans ${out} (${locales.length} langues, base ${site})`)

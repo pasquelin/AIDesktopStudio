@@ -2,18 +2,53 @@
   "name": "AI Desktop Studio",
   "repo": "pasquelin/AIDesktopStudio",
   "author": "Alban Pasquelin",
-  "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
+  "person": {
+    "@id": "https://www.pasquelin.com/#person",
+    "name": "Alban Pasquelin",
+    "url": "https://www.pasquelin.com/fr/",
+    "sameAs": [
+      "https://github.com/pasquelin",
+      "https://www.linkedin.com/in/alban-pasquelin/"
+    ]
+  },
+  "license": "https://polyformproject.org/licenses/noncommercial/1.0.0",
   "site": {
     "url": "https://www.aidesktopstudio.com/",
     "defaultLang": "en",
     "schemaType": "SoftwareApplication",
     "schema": {
       "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "macOS, Windows, Linux"
+      "operatingSystem": "macOS, Windows, Linux",
+      "downloadUrl": "https://github.com/pasquelin/AIDesktopStudio/releases",
+      "screenshot": "assets/images/accueil.webp",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "isAccessibleForFree": true,
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://www.pasquelin.com/en/projects/ai-desktop-studio/"
+      }
+    },
+    "ogImage": {
+      "path": "assets/images/og.jpg",
+      "width": 1200,
+      "height": 630,
+      "type": "image/jpeg"
     },
     "copy": [
-      "assets"
+      "assets",
+      "favicon.ico",
+      "manifest.webmanifest"
     ],
+    "fromRoot": [
+      "llms.txt",
+      "llms-full.txt"
+    ],
+    "notFound": "404.html",
+    "releaseManifest": "assets/release.json",
     "optional": [
       {
         "path": "assets/release.json",

@@ -8,10 +8,9 @@
     "ogLocale": "vi_VN"
   },
   "head": {
-    "title": "AI Desktop Studio — Tưởng tượng. Tạo sinh. Sáng tạo.",
-    "description": "Ứng dụng máy tính đa phương thức: hình ảnh, video, 3D, âm thanh, vân bề mặt và skybox trong một giao diện gồm các bảng có thể neo. Đọc chính tả ngoại tuyến và điều khiển qua máy chủ MCP.",
-    "ogTitle": "AI Desktop Studio — Tưởng tượng. Tạo sinh. Sáng tạo.",
-    "ogDescription": "Sáu xưởng tạo sinh trong một cửa sổ duy nhất. Electron, React 19, TypeScript. macOS, Windows, Linux."
+    "title": "AI Desktop Studio — Ứng dụng AI tạo ảnh, video và 3D",
+    "description": "Ứng dụng máy tính để tạo và chỉnh sửa ảnh, video, mô hình 3D, âm thanh và vật liệu bằng AI trong cùng một dự án, chạy cục bộ hoặc với khóa API của bạn.",
+    "ogImageAlt": "Không gian 3D của AI Desktop Studio: một robot có khung xương trong khung nhìn, thư viện bên trái và bảng thuộc tính bên phải."
   },
   "nav": {
     "skip": "Chuyển tới nội dung",
@@ -31,7 +30,7 @@
     "workshopsLabel": "Không gian làm việc"
   },
   "hero": {
-    "eyebrow": "Tưởng tượng. Tạo sinh. Sáng tạo.",
+    "eyebrow": "Ứng dụng AI tạo ảnh, video và 3D cho máy tính",
     "lede": "Từ hình ảnh đến âm thanh, từ video đến 3D. Tạo và hoàn thiện tác phẩm trong cùng một dự án.",
     "browse": "Khám phá studio",
     "meta": {
@@ -357,14 +356,45 @@
     "unavailable": "Chưa phát hành cho phiên bản này",
     "available": "Tải xuống · {size}"
   },
+  "faq": {
+    "eyebrow": "Câu hỏi",
+    "title": "Câu hỏi thường gặp.",
+    "items": {
+      "0": {
+        "q": "AI Desktop Studio có miễn phí không?",
+        "a": "Có, tải về và cài đặt ứng dụng là miễn phí. Các lượt tạo trên đám mây do dịch vụ bạn kết nối tính phí, trên tài khoản của chính bạn."
+      },
+      "1": {
+        "q": "Ứng dụng chạy cục bộ hay cần khóa API?",
+        "a": "Cả hai đều được. Mô hình cục bộ chạy trên máy tính của bạn sau khi cài đặt; dịch vụ đám mây dùng khóa API của riêng bạn, được hệ thống mã hóa và không bao giờ đưa cho giao diện."
+      },
+      "2": {
+        "q": "Ứng dụng chạy trên hệ điều hành nào?",
+        "a": "macOS trên Apple Silicon và Intel, Windows x64, và Linux dưới dạng AppImage hoặc gói .deb cho Debian và Ubuntu."
+      },
+      "3": {
+        "q": "Tôi có thể dùng cho công việc thương mại không?",
+        "a": "Ứng dụng đã cài có thể dùng cho mục đích cá nhân hoặc công việc, kể cả thương mại, theo điều khoản sử dụng; không được phân phối lại. Mã nguồn theo giấy phép PolyForm Noncommercial 1.0.0, không cho phép tái sử dụng vào mục đích thương mại."
+      },
+      "4": {
+        "q": "Ứng dụng dùng định dạng tệp nào?",
+        "a": "Các định dạng mở mà phần mềm khác cũng đọc được: OpenRaster cho ảnh, OpenTimelineIO cho dựng phim, glTF cho 3D và MaterialX cho vật liệu. Video xuất ra .mp4, âm thanh ra .wav."
+      },
+      "5": {
+        "q": "Ứng dụng có những ngôn ngữ nào?",
+        "a": "Ứng dụng và trang web này đều có mười lăm ngôn ngữ; ứng dụng theo ngôn ngữ hệ thống của bạn, và bạn có thể đổi trong phần cài đặt."
+      }
+    }
+  },
   "foot": {
     "groups": {
       "0": "AI Desktop Studio",
       "1": "Xưởng",
       "2": "Tài nguyên",
-      "3": "Liên hệ"
+      "3": "Liên hệ",
+      "4": "Cùng tác giả"
     },
-    "about": "Ứng dụng máy tính đa phương thức, phát triển một mình. Electron, React, TypeScript.",
+    "about": "Studio sáng tạo AI cho máy tính, do Alban Pasquelin một mình phát triển. Electron, React, TypeScript.",
     "resources": {
       "0": "Tải về",
       "1": "Giấy phép"
@@ -373,7 +403,10 @@
     "docsLink": "Tài liệu",
     "changelog": "Nhật ký thay đổi",
     "docsFr": "Tài liệu 🇫🇷",
-    "docsEn": "Tài liệu 🇬🇧"
+    "docsEn": "Tài liệu 🇬🇧",
+    "trillion": "Trillion3D, engine 3D WebGPU",
+    "authorHref": "https://www.pasquelin.com/en/",
+    "trillionHref": "https://www.trillion3d.com/vi/"
   },
   "status": {
     "project": "dự án",
@@ -457,5 +490,10 @@
     "navShort": "AI",
     "discoverScenario": "Khám phá Scenario",
     "discoverTripo": "Khám phá Tripo"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "text": "Địa chỉ này không dẫn đến đâu cả. Trang chủ AI Desktop Studio chỉ cách một cú nhấp.",
+    "back": "Về trang chủ"
   }
 }

@@ -280,10 +280,17 @@ main, .footer { position: relative; z-index: 2; }
   font-variation-settings: 'wdth' 122;
   letter-spacing: -0.045em;
   line-height: .9;
-  margin: 18px 0 0;
+  margin: 0;
 }
 .hero h1 > span { display: block; }
 .hero h1 .l2 { color: var(--accent); font-weight: 300; }
+/* La ligne qui dit ce qu'est le produit vit DANS le titre, pour les moteurs, avec l'allure de
+   l'ancien surtitre : ni la taille ni la graisse du titre ne doivent déteindre sur elle. */
+.hero h1 > .eyebrow {
+  display: flex;
+  font-variation-settings: normal;
+  line-height: 1.45;
+}
 
 .hero .lede { font-size: clamp(1rem, 1.5vw, 1.22rem); max-width: 44ch; }
 
