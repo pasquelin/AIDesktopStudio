@@ -70,9 +70,7 @@ const traduisible = (k) => !k.startsWith('meta.')
 const referenceKeys = keysOf(reference).filter(traduisible)
 for (const locale of locales) {
   const missing = referenceKeys.filter((k) => lookup(locale, k) === undefined)
-  const extra = keysOf(locale)
-    .filter(traduisible)
-    .filter((k) => !referenceKeys.includes(k))
+  const extra = keysOf(locale).filter((k) => traduisible(k) && !referenceKeys.includes(k))
   if (missing.length || extra.length) {
     throw new Error(
       `Dictionnaire « ${locale.meta.lang} » désaccordé avec « ${DEFAULT_LANG} » :` +
@@ -97,6 +95,8 @@ const { version } = JSON.parse(await readFile(join(ROOT, 'package.json'), 'utf8'
 
 /** Chemin public d'une langue, relatif à la racine du site. */
 const pathOf = (lang) => (lang === DEFAULT_LANG ? '' : `${lang}/`)
+/** Les versions de chaque page déclarées aux moteurs : chaque langue, plus le repli x-default. */
+const HREFLANGS = [...locales.map((l) => [l.meta.lang, `${site}${pathOf(l.meta.lang)}`]), ['x-default', site]]
 /* Racine publiée en chemin ABSOLU (`/` en production) : la page 404 est servie à n'importe
    quelle adresse, ses liens ne peuvent donc pas être relatifs. */
 const BASE = new URL(site).pathname
@@ -167,6 +167,7 @@ for (const field of ['screenshot', 'image']) {
   if (typeof schema[field] === 'string') schema[field] = new URL(schema[field], site).href
 }
 const ogImage = config.ogImage && { ...config.ogImage, url: new URL(config.ogImage.path, site).href }
+const twitterCard = ogImage ? 'summary_large_image' : 'summary'
 const WEBSITE_ID = `${site}#website`
 const APP_ID = `${site}#app`
 const REPOSITORY = `https://github.com/${repo.repo}`
@@ -252,7 +253,7 @@ function seoHead(locale, url, ogAlternates) {
           ...(alt ? [`<meta property="og:image:alt" content="${alt}" />`] : []),
         ]
       : []),
-    `<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}" />`,
+    `<meta name="twitter:card" content="${twitterCard}" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     ...(ogImage ? [`<meta name="twitter:image" content="${ogImage.url}" />`] : []),
@@ -397,10 +398,8 @@ for (const locale of locales) {
   const dir = pathOf(lang)
   const url = `${site}${dir}`
 
-  // Les autres langues déclarées aux moteurs de recherche, plus le repli x-default.
   const alternates = [
-    ...locales.map((l) => `<link rel="alternate" hreflang="${l.meta.lang}" href="${site}${pathOf(l.meta.lang)}" />`),
-    `<link rel="alternate" hreflang="x-default" href="${site}" />`,
+    ...HREFLANGS.map(([hreflang, href]) => `<link rel="alternate" hreflang="${hreflang}" href="${href}" />`),
     `<link rel="canonical" href="${url}" />`,
   ].join('\n    ')
 
@@ -469,31 +468,23 @@ for (const locale of locales) {
 // `pourquoi` vient de la config : ce fichier ne sait pas d'où chaque absent aurait dû venir.
 for (const optional of config.optional ?? []) {
   const { path, hint } = typeof optional === 'string' ? { path: optional, hint: null } : optional
-  if (!existsSync(join(out, path))) {
-    console.warn(`  ⚠ ${path} absent${hint ? ` — ${hint}` : ''}`)
-  }
+  if (!existsSync(join(out, path))) console.warn(`  ⚠ ${path} absent${hint ? ` — ${hint}` : ''}`)
 }
 // Sans ce fichier, Pages passe la sortie dans Jekyll et ignore tout nom en `_`.
 await writeFile(join(out, '.nojekyll'), '')
 
 /* Chaque adresse porte sa date de dernier changement et la liste complète de ses versions, repli
    x-default compris : le sitemap redit ce que disent les <link hreflang> de chaque page. */
+const liens = HREFLANGS.map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`)
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
   locales
-    .map((l) => {
-      const liens = [
-        ...locales.map(
-          (a) => `    <xhtml:link rel="alternate" hreflang="${a.meta.lang}" href="${site}${pathOf(a.meta.lang)}"/>`,
-        ),
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${site}"/>`,
-      ].join('\n')
-      return (
+    .map(
+      (l) =>
         `  <url>\n    <loc>${site}${pathOf(l.meta.lang)}</loc>\n` +
-        `    <lastmod>${modifiedOn.get(l.meta.lang)}</lastmod>\n${liens}\n  </url>`
-      )
-    })
+        `    <lastmod>${modifiedOn.get(l.meta.lang)}</lastmod>\n${liens.join('\n')}\n  </url>`,
+    )
     .join('\n') +
   '\n</urlset>\n'
 await writeFile(join(out, 'sitemap.xml'), sitemap)
