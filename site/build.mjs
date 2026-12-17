@@ -128,7 +128,17 @@ const gitLog = (...args) => {
   }
 }
 const SITE_DIR = relative(ROOT, HERE)
-const sharedDate = gitLog('-1', '--format=%cs', '--', SITE_DIR, `:(exclude)${SITE_DIR}/i18n`).trim() || null
+// La version affichée vient de `package.json` : seuls ses commits qui la changent comptent, pas
+// ceux qui touchent aux scripts ou aux dépendances.
+const sharedDate =
+  [
+    gitLog('-1', '--format=%cs', '--', SITE_DIR, `:(exclude)${SITE_DIR}/i18n`),
+    gitLog('-1', '--format=%cs', '-G"version":', '--', 'package.json'),
+  ]
+    .map((date) => date.trim())
+    .filter(Boolean)
+    .sort()
+    .at(-1) ?? null
 /* Un seul `git log` pour tous les dictionnaires, du plus récent au plus ancien : la première date
    vue pour un fichier est la sienne. Un appel par langue coûtait 0,36 s sur 1,1 s de build. */
 const dictionaryDates = new Map()
