@@ -111,9 +111,8 @@ if (config.releaseManifest && existsSync(join(HERE, config.releaseManifest))) {
 
 /* Date du dernier changement RÉEL d'une langue, d'après git : son dictionnaire, ou ce qui est
    commun à toutes (gabarit, partiels, assets). La date du build mentirait — chaque déploiement
-   rajeunirait toutes les pages. Sans historique (archive), aujourd'hui ; un clone superficiel ne
-   connaît que son dernier commit et en donnerait la date partout : la publication prend tout
-   l'historique (`fetch-depth: 0` dans pages.yml). */
+   rajeunirait toutes les pages. Sans historique (archive), aujourd'hui ; un clone superficiel
+   daterait tout de son seul commit, d'où `fetch-depth: 0` dans pages.yml. */
 const today = new Date().toISOString().slice(0, 10)
 const gitLog = (...args) => {
   try {
@@ -128,17 +127,11 @@ const gitLog = (...args) => {
   }
 }
 const SITE_DIR = relative(ROOT, HERE)
-// La version affichée vient de `package.json` : seuls ses commits qui la changent comptent, pas
-// ceux qui touchent aux scripts ou aux dépendances.
-const sharedDate =
-  [
-    gitLog('-1', '--format=%cs', '--', SITE_DIR, `:(exclude)${SITE_DIR}/i18n`),
-    gitLog('-1', '--format=%cs', '-G"version":', '--', 'package.json'),
-  ]
-    .map((date) => date.trim())
-    .filter(Boolean)
-    .sort()
-    .at(-1) ?? null
+// La version affichée vient de `package.json` : seuls les commits qui la changent comptent.
+const sharedDate = [
+  gitLog('-1', '--format=%cs', '--', SITE_DIR, `:(exclude)${SITE_DIR}/i18n`),
+  gitLog('-1', '--format=%cs', '-G"version":', '--', 'package.json'),
+].map((date) => date.trim()).filter(Boolean).sort().at(-1) ?? null
 /* Un seul `git log` pour tous les dictionnaires, du plus récent au plus ancien : la première date
    vue pour un fichier est la sienne. Un appel par langue coûtait 0,36 s sur 1,1 s de build. */
 const dictionaryDates = new Map()
@@ -179,7 +172,6 @@ for (const field of ['screenshot', 'image']) {
   if (typeof schema[field] === 'string') schema[field] = new URL(schema[field], site).href
 }
 const ogImage = config.ogImage && { ...config.ogImage, url: new URL(config.ogImage.path, site).href }
-const twitterCard = ogImage ? 'summary_large_image' : 'summary'
 const WEBSITE_ID = `${site}#website`
 const APP_ID = `${site}#app`
 const REPOSITORY = `https://github.com/${repo.repo}`
@@ -242,7 +234,7 @@ function structuredData(locale, url) {
 /* Aperçus de partage et consignes aux robots : générés ici plutôt qu'écrits dans le gabarit,
    parce que l'adresse, la locale et l'image changent avec la page et qu'une valeur en dur
    (og:url à la racine pour les quinze langues) ne se voit qu'une fois partagée. */
-function seoHead(locale, url, ogAlternates) {
+function seoHead(locale, url) {
   const { head, meta } = locale
   const title = quoted(head.ogTitle ?? head.title)
   const description = quoted(head.ogDescription ?? head.description)
@@ -253,7 +245,7 @@ function seoHead(locale, url, ogAlternates) {
     `<meta property="og:site_name" content="${quoted(repo.name)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:locale" content="${meta.ogLocale}" />`,
-    ...ogAlternates,
+    ...locales.filter((l) => l !== locale).map((l) => `<meta property="og:locale:alternate" content="${l.meta.ogLocale}" />`),
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     ...(ogImage
@@ -265,7 +257,7 @@ function seoHead(locale, url, ogAlternates) {
           ...(alt ? [`<meta property="og:image:alt" content="${alt}" />`] : []),
         ]
       : []),
-    `<meta name="twitter:card" content="${twitterCard}" />`,
+    `<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     ...(ogImage ? [`<meta name="twitter:image" content="${ogImage.url}" />`] : []),
@@ -360,10 +352,7 @@ async function fingerprint(file) {
 /** Les modules d'un dossier, chemins relatifs en `/`, pour les préfixes d'une importmap. Lus une
     fois par dossier : chaque page de chaque langue porte la même importmap. */
 const folderModules = new Map()
-function modulesIn(folder) {
-  if (!folderModules.has(folder)) folderModules.set(folder, listModules(folder))
-  return folderModules.get(folder)
-}
+const modulesIn = (folder) => folderModules.get(folder) ?? folderModules.set(folder, listModules(folder)).get(folder)
 async function listModules(folder) {
   const entries = await readdir(folder, { recursive: true, withFileTypes: true })
   return entries
@@ -446,10 +435,6 @@ for (const locale of locales) {
       .join('') +
     '</ul></details>'
 
-  const ogAlternates = locales
-    .filter((l) => l.meta.lang !== lang)
-    .map((l) => `<meta property="og:locale:alternate" content="${l.meta.ogLocale}" />`)
-
   const values = {
     lang,
     // `dir` vient du dictionnaire : c'est une propriété de la LANGUE, pas du gabarit.
@@ -458,7 +443,7 @@ for (const locale of locales) {
     root,
     version,
     alternates,
-    seo: seoHead(locale, url, ogAlternates),
+    seo: seoHead(locale, url),
     langSwitch,
     jsonld: structuredData(locale, url),
   }
