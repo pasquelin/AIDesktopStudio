@@ -99,11 +99,11 @@ Generate and edit images, videos, 3D models, audio, textures and skyboxes — in
 </div>
 
 <div align="center">
-  <img src="site/assets/images/studio-3d.png" alt="AI Desktop Studio in the Modelling workspace: the asset library and the project explorer on the left, a rigged robot character standing in the model workshop in the centre with its skeleton drawn over it, and the inspector on the right showing its mesh counts, its skeleton and its attachment points" width="900">
+  <img src="https://raw.githubusercontent.com/pasquelin/AIDesktopStudio/main/site/assets/images/studio-3d.png" alt="AI Desktop Studio in the Modelling workspace: the asset library and the project explorer on the left, a rigged robot character standing in the model workshop in the centre with its skeleton drawn over it, and the inspector on the right showing its mesh counts, its skeleton and its attachment points" width="900">
 </div>
 
 <div align="center">
-  <img src="site/assets/images/studio-scene.webp" alt="The same studio with a third-person level open: blocked-out platforms in the viewport, the character selected and drawn in wireframe, and the scene environment, background and post-processing stack in the inspector" width="900">
+  <img src="https://raw.githubusercontent.com/pasquelin/AIDesktopStudio/main/site/assets/images/studio-scene.webp" alt="The same studio with a third-person level open: blocked-out platforms in the viewport, the character selected and drawn in wireframe, and the scene environment, background and post-processing stack in the inspector" width="900">
 </div>
 
 ---
@@ -112,8 +112,8 @@ Generate and edit images, videos, 3D models, audio, textures and skyboxes — in
 
 | | English | Français |
 |---|---|---|
-| **User guide** — how to use the studio | [docs/en/user-guide.md](docs/en/user-guide.md) | [docs/fr/guide-utilisateur.md](docs/fr/guide-utilisateur.md) |
-| **Architecture** — how it is built | [docs/en/architecture.md](docs/en/architecture.md) | [docs/fr/architecture.md](docs/fr/architecture.md) |
+| **User guide** — how to use the studio | [docs/en/user-guide.md](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/user-guide.md) | [docs/fr/guide-utilisateur.md](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/fr/guide-utilisateur.md) |
+| **Architecture** — how it is built | [docs/en/architecture.md](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/architecture.md) | [docs/fr/architecture.md](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/fr/architecture.md) |
 
 The application itself ships in **fifteen languages**, the same as the website; the language follows your settings.
 
@@ -151,36 +151,36 @@ arrangement per kind of work.
 <td width="50%" valign="top">
 <b>Home</b><br>
 <sub>The project shelf, the tools, and what your models already cover.</sub><br><br>
-<img src="site/assets/images/studio-accueil.webp" alt="The Home surface: the project shelf on the left, the tool cards in the centre, and panels reporting installed models, connected services and per-workspace coverage" width="430">
+<img src="https://raw.githubusercontent.com/pasquelin/AIDesktopStudio/main/site/assets/images/studio-accueil.webp" alt="The Home surface: the project shelf on the left, the tool cards in the centre, and panels reporting installed models, connected services and per-workspace coverage" width="430">
 </td>
 <td width="50%" valign="top">
 <b>Image</b><br>
 <sub>A layered canvas, with document, layer and transform in the inspector.</sub><br><br>
-<img src="site/assets/images/studio-image.webp" alt="The Image workspace: a render of the robot open on a layered canvas over a transparency checkerboard, the tool column on the left, document and layer properties on the right" width="430">
+<img src="https://raw.githubusercontent.com/pasquelin/AIDesktopStudio/main/site/assets/images/studio-image.webp" alt="The Image workspace: a render of the robot open on a layered canvas over a transparency checkerboard, the tool column on the left, document and layer properties on the right" width="430">
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <b>Video</b><br>
 <sub>Source and programme viewers, over a timeline that decodes for real.</sub><br><br>
-<img src="site/assets/images/studio-video.webp" alt="The Video workspace: source and programme viewers above a video and audio timeline, with a text-to-video generation form on the left" width="430">
+<img src="https://raw.githubusercontent.com/pasquelin/AIDesktopStudio/main/site/assets/images/studio-video.webp" alt="The Video workspace: source and programme viewers above a video and audio timeline, with a text-to-video generation form on the left" width="430">
 </td>
 <td width="50%" valign="top">
 <b>Code</b><br>
 <sub>Behaviour written script by script, and rewritten in place by a model.</sub><br><br>
-<img src="site/assets/images/studio-code.webp" alt="The Code workspace: a TypeScript player script open in the editor, and a code-rewrite generation panel on the left targeting that same file" width="430">
+<img src="https://raw.githubusercontent.com/pasquelin/AIDesktopStudio/main/site/assets/images/studio-code.webp" alt="The Code workspace: a TypeScript player script open in the editor, and a code-rewrite generation panel on the left targeting that same file" width="430">
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <b>Audio</b><br>
 <sub>A spectrum, a clip editor and a multitrack montage, working on samples.</sub><br><br>
-<img src="site/assets/images/studio-audio.webp" alt="The Audio workspace: a frequency spectrum above a clip editor, and three audio tracks on the timeline below" width="430">
+<img src="https://raw.githubusercontent.com/pasquelin/AIDesktopStudio/main/site/assets/images/studio-audio.webp" alt="The Audio workspace: a frequency spectrum above a clip editor, and three audio tracks on the timeline below" width="430">
 </td>
 <td width="50%" valign="top">
 <b>Skyboxes</b><br>
 <sub>A panorama, the sun that goes with it, and test objects lit on the spot.</sub><br><br>
-<img src="site/assets/images/studio-skyboxes.webp" alt="The Skyboxes workspace: a mountain panorama projected around two test spheres, one matte and one mirrored, with sun, adjustment and environment controls in the inspector" width="430">
+<img src="https://raw.githubusercontent.com/pasquelin/AIDesktopStudio/main/site/assets/images/studio-skyboxes.webp" alt="The Skyboxes workspace: a mountain panorama projected around two test spheres, one matte and one mirrored, with sun, adjustment and environment controls in the inspector" width="430">
 </td>
 </tr>
 </table>
@@ -201,9 +201,9 @@ pnpm start
 Then open **Settings** (`⌘,` / `Ctrl+,`) and enter your API key and secret. They are encrypted
 with the OS keychain and never leave the main process.
 
-Full walkthrough: [user guide](docs/en/user-guide.md) · every setting explained:
-[Settings](docs/en/manual/14-settings.md) · how configuration is layered:
-[Architecture](docs/en/architecture.md#configuration).
+Full walkthrough: [user guide](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/user-guide.md) · every setting explained:
+[Settings](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/14-settings.md) · how configuration is layered:
+[Architecture](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/architecture.md#configuration).
 
 ---
 
@@ -257,7 +257,7 @@ src/
 ```
 
 A selection, not an inventory — enough to find your way, and no more.
-[Architecture](docs/en/architecture.md#the-main-process) goes through each side in turn.
+[Architecture](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/architecture.md#the-main-process) goes through each side in turn.
 
 ---
 
@@ -287,11 +287,11 @@ A `git tag vX.Y.Z` builds and packages the three platforms, and opens a draft Gi
 
 | | |
 |---|---|
-| [docs/ci/RELEASE.md](docs/ci/RELEASE.md) | The checklist to publish a version, and how to roll one back |
-| [docs/ci/SECRETS.md](docs/ci/SECRETS.md) | Code-signing secrets: what each one is, how to obtain it, when it expires |
-| [docs/ci/TROUBLESHOOTING.md](docs/ci/TROUBLESHOOTING.md) | Symptom, cause, fix — for when the pipeline breaks |
+| [docs/ci/RELEASE.md](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/RELEASE.md) | The checklist to publish a version, and how to roll one back |
+| [docs/ci/SECRETS.md](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/SECRETS.md) | Code-signing secrets: what each one is, how to obtain it, when it expires |
+| [docs/ci/TROUBLESHOOTING.md](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/TROUBLESHOOTING.md) | Symptom, cause, fix — for when the pipeline breaks |
 
-The decisions behind the pipeline are recorded in [docs/ci/adr/](docs/ci/adr/). Builds are
+The decisions behind the pipeline are recorded in [docs/ci/adr/](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/adr/). Builds are
 currently **unsigned**: macOS and Windows both warn on first launch until the certificates of
 `SECRETS.md` are provisioned.
 
@@ -302,15 +302,15 @@ currently **unsigned**: macOS and Windows both warn on first launch until the ce
 Three texts, three scopes:
 
 - **The source code in this repository** is available under the
-  [PolyForm Noncommercial License 1.0.0](LICENSE). Read it, build it, study it, use it for any
+  [PolyForm Noncommercial License 1.0.0](https://github.com/pasquelin/AIDesktopStudio/blob/main/LICENSE). Read it, build it, study it, use it for any
   noncommercial purpose. Commercial use is reserved.
-- **The application** distributed on the releases page has its own [terms of use](EULA.md).
+- **The application** distributed on the releases page has its own [terms of use](https://github.com/pasquelin/AIDesktopStudio/blob/main/EULA.md).
 - **The third-party components** both of them carry keep their own licences — 36 of them, in
-  [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and shown in the app under Help ▸ Licences.
+  [THIRD-PARTY-NOTICES.md](https://github.com/pasquelin/AIDesktopStudio/blob/main/THIRD-PARTY-NOTICES.md) and shown in the app under Help ▸ Licences.
 
 FFmpeg is shipped beside the application as a separate program, under GPL-3.0 on macOS and
 LGPL-2.1 elsewhere. Its corresponding sources are attached to every release. The reasoning is in
-[ADR-16](docs/ci/adr/ADR-16-licence-du-projet.md).
+[ADR-16](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/adr/ADR-16-licence-du-projet.md).
 
 ---
 
@@ -337,10 +337,10 @@ everyday work.
 
 It is written to be read by someone who has never opened a creative application, without lying to
 someone who opens one every day. When a difficult word is unavoidable, it is explained where it
-first appears, then repeated in the [glossary](manual/17-glossary.md).
+first appears, then repeated in the [glossary](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/17-glossary.md).
 
-> 🇫🇷 Ce manuel existe aussi [en français](../fr/guide-utilisateur.md).
-> Looking for how the software is **built** instead? See [architecture.md](architecture.md).
+> 🇫🇷 Ce manuel existe aussi [en français](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/fr/guide-utilisateur.md).
+> Looking for how the software is **built** instead? See [architecture.md](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/architecture.md).
 
 ---
 
@@ -359,41 +359,41 @@ machine, without sending them anywhere.
 
 | | Chapter | What you will find |
 |---|---|---|
-| 1 | [Discovering the studio](manual/01-discovering.md) | What it is for, who it is for, and the eight words to know before starting |
-| 2 | [First steps](manual/02-first-steps.md) | Install, connect your account, create your first project, make your first image |
-| 3 | [The window, explained](manual/03-the-window.md) | Every piece of the screen, what it does, how to move it or bring it back |
+| 1 | [Discovering the studio](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/01-discovering.md) | What it is for, who it is for, and the eight words to know before starting |
+| 2 | [First steps](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/02-first-steps.md) | Install, connect your account, create your first project, make your first image |
+| 3 | [The window, explained](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/03-the-window.md) | Every piece of the screen, what it does, how to move it or bring it back |
 
 ### Everyday work
 
 | | Chapter | What you will find |
 |---|---|---|
-| 4 | [Projects](manual/04-projects.md) | What a project is, what is inside it, how to save and move it |
-| 5 | [Finding a model](manual/05-models.md) | The catalogue, search, filters, and how to choose |
-| 6 | [Generating](manual/06-generating.md) | The form, the prompt, the job queue, errors and retries |
-| 7 | [Assets and the Library](manual/07-assets.md) | The remote library, downloading, importing your own files |
+| 4 | [Projects](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/04-projects.md) | What a project is, what is inside it, how to save and move it |
+| 5 | [Finding a model](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/05-models.md) | The catalogue, search, filters, and how to choose |
+| 6 | [Generating](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/06-generating.md) | The form, the prompt, the job queue, errors and retries |
+| 7 | [Assets and the Library](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/07-assets.md) | The remote library, downloading, importing your own files |
 
 ### The workspaces
 
 | | Chapter | What you will find |
 |---|---|---|
-| 8 | [Image workspace](manual/08-image-workspace.md) | Paint, erase, crop, stack layers |
-| 9 | [Modelling workspace](manual/09-modelling-workspace.md) | Fly through a scene, place objects and lights, adjust them |
-| 10 | [Video workspace](manual/10-video-workspace.md) | Edit a sequence, cut, adjust tracks |
-| 11 | [Audio workspace](manual/11-audio-workspace.md) | Trim a sound, fade it, normalise it |
-| 12 | [Materials workspace](manual/12-materials-workspace.md) | Judge a material on a lit object |
-| 13 | [Skyboxes workspace](manual/13-skyboxes-workspace.md) | Make a 360° sky and adjust it |
+| 8 | [Image workspace](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/08-image-workspace.md) | Paint, erase, crop, stack layers |
+| 9 | [Modelling workspace](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/09-modelling-workspace.md) | Fly through a scene, place objects and lights, adjust them |
+| 10 | [Video workspace](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/10-video-workspace.md) | Edit a sequence, cut, adjust tracks |
+| 11 | [Audio workspace](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/11-audio-workspace.md) | Trim a sound, fade it, normalise it |
+| 12 | [Materials workspace](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/12-materials-workspace.md) | Judge a material on a lit object |
+| 13 | [Skyboxes workspace](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/13-skyboxes-workspace.md) | Make a 360° sky and adjust it |
 
 ### Appendices
 
 | | Chapter | What you will find |
 |---|---|---|
-| 14 | [Every setting](manual/14-settings.md) | Each setting, its starting value, its limits, what it is for |
-| 15 | [Every shortcut](manual/15-shortcuts.md) | The complete list, by context, and how to change them |
-| 16 | [When something goes wrong](manual/16-troubleshooting.md) | The messages, what they mean, what to do |
-| 17 | [Glossary](manual/17-glossary.md) | Every word in the software, explained plainly |
-| 18 | [What does not exist yet](manual/18-limits.md) | The greyed-out buttons, the work in progress, what not to expect |
-| 19 | [How do I…](manual/19-recipes.md) | Sixteen step-by-step recipes, from the first click to the result |
-| 20 | [Driving the studio from outside](manual/20-driving-from-outside.md) | The assistant, and the way in for a client such as Claude Code |
+| 14 | [Every setting](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/14-settings.md) | Each setting, its starting value, its limits, what it is for |
+| 15 | [Every shortcut](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/15-shortcuts.md) | The complete list, by context, and how to change them |
+| 16 | [When something goes wrong](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/16-troubleshooting.md) | The messages, what they mean, what to do |
+| 17 | [Glossary](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/17-glossary.md) | Every word in the software, explained plainly |
+| 18 | [What does not exist yet](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/18-limits.md) | The greyed-out buttons, the work in progress, what not to expect |
+| 19 | [How do I…](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/19-recipes.md) | Sixteen step-by-step recipes, from the first click to the result |
+| 20 | [Driving the studio from outside](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/20-driving-from-outside.md) | The assistant, and the way in for a client such as Claude Code |
 
 ---
 
@@ -480,7 +480,7 @@ fetched assets** setting, under **Settings ▸ Generation**, asks the API to nam
 arrives without a useful one. **No byte leaves your disk**: that picture is already at the provider,
 since that is where it came from, and the studio sends only its id. What does get spent is
 **creative units**, with no click from you — the one place where the studio spends of its own
-accord. Untick it and that stops; [chapter 14](manual/14-settings.md) covers it.
+accord. Untick it and that stops; [chapter 14](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/14-settings.md) covers it.
 
 ==============================================================================
 Architecture
@@ -489,9 +489,9 @@ Architecture
 # AI Desktop Studio — architecture
 
 How the studio is built, and why it is built that way. Written for someone picking the codebase
-up. Looking for how to *use* it? See [user-guide.md](user-guide.md).
+up. Looking for how to *use* it? See [user-guide.md](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/user-guide.md).
 
-> 🇫🇷 Ce document existe aussi [en français](../fr/architecture.md).
+> 🇫🇷 Ce document existe aussi [en français](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/fr/architecture.md).
 
 ---
 
@@ -630,7 +630,7 @@ hundred million parameters, 640 MB of weights — in a `utilityProcess` of its o
 not have done: it shares its process's heap and lifetime, so the 700 MB would stay in the main
 process's footprint and a crash in the native addon would take the studio with it. Everything
 that decides anything — the buffer, the queue, the state machine — sits beside it and is tested
-without it. See [`ADR-17`](../ci/adr/ADR-17-moteur-de-dictee-hors-processus.md).
+without it. See [`ADR-17`](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/adr/ADR-17-moteur-de-dictee-hors-processus.md).
 
 ---
 
@@ -1122,7 +1122,7 @@ placements) is the document; the evaluated mesh is a reference-counted cache, fr
 node points at it, and rebuilt on demand. Nothing is evaluated during a gesture: it all goes on
 release, into a worker that receives the GRAPH and hands back transferable buffers. What the cut
 has not finished shows as raw brushes — the solid wall, without its window — never a missing
-object. [ADR-25](../ci/adr/ADR-25-le-graphe-booleen-fait-foi.md) carries the decisions, including
+object. [ADR-25](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/adr/ADR-25-le-graphe-booleen-fait-foi.md) carries the decisions, including
 the ones that prepare collisions without shipping them.
 
 The audio one is a pair of modules rather than a class — `audioData.ts` does the sample work,
@@ -1245,7 +1245,7 @@ API echoes back what it was sent, and `generatedAssetName` cuts an asset's name 
 characters of its prompt — a project with a context would have named all of its assets the same.
 `AssetGeneration` gains no field: `withAuthoredPrompt` puts the written one back into `params`, so a
 « regenerate » reopens on what was typed rather than stacking the context at every replay.
-[ADR-24](../ci/adr/ADR-24-ce-qui-voyage-avec-le-projet.md).
+[ADR-24](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/adr/ADR-24-ce-qui-voyage-avec-le-projet.md).
 
 **Step 8 slows down as the load rises, and that is what makes it safe.** The interval is
 `max(floor, ceil(running × 60,000 ÷ POLL_REQUESTS_PER_MINUTE))`: two seconds is what one or two
@@ -1288,12 +1288,12 @@ It is one case of the [first screen](#the-first-screen) rule.
 ## Projects and the catalogue
 
 A project is a folder. `project.json` is its manifest (version, name, timestamps); the rest is
-structure the studio creates on open — see the [manual](manual/04-projects.md) for the tree.
+structure the studio creates on open — see the [manual](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/en/manual/04-projects.md) for the tree.
 
 **`.project-context.json` is the project's second file to carry human writing**: the cards saying
 what the project is about, added to every generation and to the assistant's briefing. It lives in
 the FOLDER rather than in the settings, unlike `settings.ai.projectRoles` — the criterion is in
-[ADR-24](../ci/adr/ADR-24-ce-qui-voyage-avec-le-projet.md). It refuses to be overwritten when it is
+[ADR-24](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/adr/ADR-24-ce-qui-voyage-avec-le-projet.md). It refuses to be overwritten when it is
 unreadable or from a newer build, the opposite of `jobStore.ts`: what it holds is somebody's text.
 
 A **folder's role** is told by a marker it carries, `.ai-desktop-studio-role`, and not by its
@@ -1858,7 +1858,7 @@ drifts the day a link is added — which is what happened to the CI job, now cal
 itself.
 
 **No coverage measurement**, removed on 2026-08-13: it was paid on every loop for a benefit that
-did not repay the time it took from features ([ADR-14](../ci/adr/ADR-14-portee-de-la-validation-continue.md)).
+did not repay the time it took from features ([ADR-14](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/adr/ADR-14-portee-de-la-validation-continue.md)).
 
 What gets tested, in practice: every helper, every state and command module of every engine,
 the schema translation, the job manager's queue and backoff, the catalogue, the IPC contract,
@@ -1936,7 +1936,7 @@ A mismatch produces manifests announcing a version that does not exist.
 
 | | |
 |---|---|
-| [`docs/ci/RELEASE.md`](../ci/RELEASE.md) | the publishing checklist, and the rollback |
-| [`docs/ci/SECRETS.md`](../ci/SECRETS.md) | signing secrets: obtaining them, rotating them |
-| [`docs/ci/TROUBLESHOOTING.md`](../ci/TROUBLESHOOTING.md) | symptom → cause → fix |
-| [`docs/ci/adr/`](../ci/adr/) | the pipeline's decisions, with what was ruled out and why |
+| [`docs/ci/RELEASE.md`](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/RELEASE.md) | the publishing checklist, and the rollback |
+| [`docs/ci/SECRETS.md`](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/SECRETS.md) | signing secrets: obtaining them, rotating them |
+| [`docs/ci/TROUBLESHOOTING.md`](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/TROUBLESHOOTING.md) | symptom → cause → fix |
+| [`docs/ci/adr/`](https://github.com/pasquelin/AIDesktopStudio/blob/main/docs/ci/adr/) | the pipeline's decisions, with what was ruled out and why |
