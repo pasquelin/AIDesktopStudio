@@ -46,9 +46,10 @@ import { resolveSpecifier } from './sourceFiles.ts'
  * `+cu126` build it names; 133 against 143 the same day, `gateCache` reading the tree through git
  * to fingerprint what a link of the gate reads; 134 against 144 on 2026-09-10, when
  * `drops-into-a-document-are-internal` swept the renderer for a drop surface that files what it
- * takes rather than making a resource of it (G-V).
+ * takes rather than making a resource of it (G-V); 135 against 145 on 2026-12-21, when
+ * `llmsLinks` read `llms-full.txt` to hold every link in it to a full address.
  */
-export const LEAST_GUARDS = 134
+export const LEAST_GUARDS = 135
 
 /**
  * How far the floor may sit below the real count before it stops meaning anything.
