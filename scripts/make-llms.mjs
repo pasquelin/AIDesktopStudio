@@ -14,10 +14,10 @@
  *   node scripts/make-llms.mjs [--check]
  */
 import { readFileSync, writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { posix, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
-const config = JSON.parse(readFileSync(resolve(root, 'repo.config.json'), 'utf8')).llms
+const { repo, llms: config } = JSON.parse(readFileSync(resolve(root, 'repo.config.json'), 'utf8'))
 const read = (name) => readFileSync(resolve(root, name), 'utf8').trim()
 
 /** Dans l'ordre de lecture : ce que c'est, comment s'en servir, comment ça marche dedans. */
@@ -33,8 +33,25 @@ function sansNavigation(texte) {
     .trim()
 }
 
+/* Un lien relatif désigne un fichier du dépôt. Le fichier à plat est servi à la racine du site, où
+   ce chemin ne mène nulle part : 60 liens y répondaient 404 le 21/12/2026, 8 images et 52 documents.
+   Chaque lien relatif devient une adresse GitHub — la page du document, ou les octets d'une image. */
+const PAGE = `https://github.com/${repo}/blob/main/`
+const OCTETS = `https://raw.githubusercontent.com/${repo}/main/`
+const LIEN = /(\]\(|\b(?:src|href)=")([^)\s"]+)/g
+const RELATIF = /^(?![a-z][a-z0-9+.-]*:|\/|#)/i
+const IMAGE = /\.(?:png|jpe?g|webp|gif|svg|avif)(?:[?#]|$)/i
+function liensAbsolus(texte, fichier) {
+  const dossier = posix.dirname(fichier)
+  return texte.replace(LIEN, (tout, avant, cible) =>
+    RELATIF.test(cible)
+      ? `${avant}${IMAGE.test(cible) ? OCTETS : PAGE}${posix.join(dossier, cible)}`
+      : tout,
+  )
+}
+
 const corps = PARTS.map(([fichier, titre]) => {
-  const texte = sansNavigation(read(fichier))
+  const texte = liensAbsolus(sansNavigation(read(fichier)), fichier)
   if (titre === null) return texte
   return `\n\n${'='.repeat(78)}\n${titre}\n${'='.repeat(78)}\n\n${texte}`
 }).join('')
