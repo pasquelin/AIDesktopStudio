@@ -26,16 +26,9 @@
 <!-- Robots, Open Graph et Twitter : rendus par `site/build.mjs`, avec l'adresse de CETTE langue. -->
 {{seo}}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Chargée sans bloquer la première peinture : une feuille de style tierce retarde
-     l'affichage du temps d'un aller-retour réseau. `media="print"` la sort du chemin
-     critique, le `onload` la rend à tout le monde. Le <noscript> couvre le cas sans JS. -->
-<link rel="stylesheet" media="print" onload="this.media='all';this.onload=null"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap">
-<noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap">
-</noscript>
+<!-- Polices servies par le site : rien n'est demandé à Google avant l'accord du visiteur.
+     `font-display: swap` affiche le texte sans les attendre. -->
+<link rel="stylesheet" href="{{root}}assets/fonts/fonts.css">
 <link rel="stylesheet" href="{{root}}assets/css/style.css">
 <link rel="stylesheet" href="{{root}}assets/css/content.css">
 <link rel="stylesheet" href="{{root}}assets/css/responsive.css">
@@ -355,6 +348,8 @@
         <h4>{{foot.groups.4}}</h4>
         <ul>
           <li><a href="{{foot.authorHref}}" rel="author">Alban Pasquelin</a></li>
+          <li><a href="{{foot.privacyHref}}">{{foot.privacy}}</a></li>
+          <li><button type="button" data-consent-settings>{{foot.cookies}}</button></li>
           <li><a href="{{foot.trillionHref}}">{{foot.trillion}}</a></li>
         </ul>
       </div>

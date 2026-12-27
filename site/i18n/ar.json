@@ -388,6 +388,9 @@
     }
   },
   "foot": {
+    "privacy": "الخصوصية",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "ملفات تعريف الارتباط",
     "groups": {
       "0": "AI Desktop Studio",
       "1": "الورش",
