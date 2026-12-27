@@ -387,6 +387,9 @@
     }
   },
   "foot": {
+    "privacy": "Gizlilik",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Çerezler",
     "groups": {
       "0": "AI Desktop Studio",
       "1": "Atölyeler",

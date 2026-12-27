@@ -110,6 +110,9 @@ const dryTs = (): Record<string, unknown> => settingsOf('.dry-ts.json')
  * the branch. Knip does not honour that exclude: 28 unused-file hits, every one a tool no import
  * reaches, measured 2026-09-03 on a worktree that had only copied `.agents`.
  *
+ * `site/assets/fonts/**`: `site/template.html` links `fonts.css`, like the sheets of
+ * `site/assets/css/**`. Knip does not follow the links of a template.
+ *
  * `scripts/*.d.mts`: knip reads a declaration file as unimported, never as the types OF the
  * sibling it declares. Measured on `check-sizes.d.mts` — deleting it fails the typecheck with
  * TS7016 on `check-sizes.test.ts`, which imports the `.mjs`.
@@ -146,7 +149,13 @@ const KNIP_CONFIG = {
     'site/assets/js/*.js',
     'src/renderer/src/game/exportEntry.ts',
   ],
-  ignore: ['site/assets/css/**', 'vendor/**', '.agents/**', 'scripts/*.d.mts'],
+  ignore: [
+    'site/assets/css/**',
+    'site/assets/fonts/**',
+    'vendor/**',
+    '.agents/**',
+    'scripts/*.d.mts',
+  ],
   tags: ['-@adr'],
   ignoreIssues: { 'src/shared/domain/renderPolicy.ts': ['duplicates'] },
 }

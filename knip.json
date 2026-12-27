@@ -7,7 +7,7 @@
     "site/assets/js/*.js",
     "src/renderer/src/game/exportEntry.ts"
   ],
-  "ignore": ["site/assets/css/**", "vendor/**", ".agents/**", "scripts/*.d.mts"],
+  "ignore": ["site/assets/css/**", "site/assets/fonts/**", "vendor/**", ".agents/**", "scripts/*.d.mts"],
   "tags": ["-@adr"],
   "ignoreIssues": { "src/shared/domain/renderPolicy.ts": ["duplicates"] }
 }
