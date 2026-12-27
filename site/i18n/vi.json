@@ -387,6 +387,9 @@
     }
   },
   "foot": {
+    "privacy": "Quyền riêng tư",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Cookie",
     "groups": {
       "0": "AI Desktop Studio",
       "1": "Xưởng",
