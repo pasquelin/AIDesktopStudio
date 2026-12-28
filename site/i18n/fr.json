@@ -387,6 +387,9 @@
     }
   },
   "foot": {
+    "privacy": "Confidentialité",
+    "privacyHref": "https://www.pasquelin.com/fr/privacy/",
+    "cookies": "Cookies",
     "groups": {
       "0": "AI Desktop Studio",
       "1": "Ateliers",

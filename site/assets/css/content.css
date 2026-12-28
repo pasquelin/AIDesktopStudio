@@ -117,7 +117,9 @@
   text-transform: uppercase; color: var(--dim); margin: 0 0 16px; font-weight: 400;
 }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-.footer a:hover { color: var(--bone); }
+/* « Cookies » rouvre le choix : un bouton, avec l'allure des liens voisins. */
+.footer button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.footer a:hover, .footer button:hover { color: var(--bone); }
 /* Même largeur que la grille du pied de page, sans borne : les mentions et leurs filets vont
    d'un bord à l'autre du `.wrap`, comme tout ce qui les entoure. Pas de `columns` non plus — sur
    un paragraphe de trois lignes la coupure tombe en plein milieu d'une phrase. */

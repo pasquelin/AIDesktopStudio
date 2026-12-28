@@ -16,8 +16,9 @@ la limite de six heures de la plateforme.
 - **Groupes de concurrence** sur les deux workflows. `cancel-in-progress: true` sur `ci.yml`
   (une PR poussée deux fois n’a pas besoin de deux validations) ; **`false` sur `release.yml`**
   (annuler un packaging à mi-course laisserait une release incomplète).
-- **`timeout-minutes` obligatoire sur chaque job** : 15 pour `ci.yml`, 45 pour `build`,
-  10 pour `release`.
+- **`timeout-minutes` obligatoire sur chaque job** : 25 pour `ci.yml`, 45 pour `build`,
+  10 pour `release`. (`ci.yml` était à 15 jusqu’au 2026-12-27 : la validation dure 10 à 15 minutes
+  selon le runner, et la limite coupait des runs sans erreur.)
 
 ## Alternatives écartées
 
